@@ -135,6 +135,36 @@ table.list td:first-child{font-weight:700}
 .rule .rn{flex:none;width:52px;height:52px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-size:24px;font-weight:600}
 .rule h3,.card h3{font-size:19px;margin-bottom:4px}
 .rule .ex{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+/* Englisch */
+.opts.one{grid-template-columns:1fr}
+.opts.one button{text-align:left;min-height:52px}
+.opts.three.txt button{font-size:16px;min-height:58px;padding:10px 6px}
+.lesson h3{font-size:19px;margin-bottom:6px}
+.lesson p{margin:6px 0}
+.lesson .ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lesson table.list td:first-child{font-weight:400}
+.lesson table.list td b,.lesson b.k{color:var(--red)}
+.form{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700;text-decoration:line-through}
+.warn{border:3px solid var(--sun)}
+.motto{display:block;text-align:center;font-family:var(--f-display);font-size:20px;font-weight:600;color:var(--red);margin:8px 0}
+.scale{display:grid;grid-template-columns:92px 1fr 44px;gap:6px 8px;align-items:center;font-size:16px}
+.scale .bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.scale .bar i{display:block;height:100%;background:var(--ok)}
+.scale b{font-family:var(--f-display);font-weight:600}
+.count{text-align:center;font-family:var(--f-display);font-size:18px;font-weight:600}
+.clock{width:180px;height:180px;display:block;margin:0 auto}
+.clock .face{fill:var(--card);stroke:var(--ink);stroke-width:4}
+.clock .tk{stroke:var(--muted);stroke-width:2}
+.clock .num{font-family:var(--f-display);font-size:16px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.clock .hh{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.clock .mh{stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.digital{font-family:var(--f-display);font-size:44px;font-weight:600;letter-spacing:.04em}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cats button{padding:9px 14px;font-size:15px;border-radius:99px}
+.cats button.on{background:var(--red);border-color:var(--red);color:#fff}
+.say{background:none;border:0;padding:2px 6px;font-size:18px}
+.engap{display:inline-block;min-width:3em;border-bottom:3px solid var(--red);color:var(--red);margin:0 2px;text-align:center}
 </style>
 </head><body>
 
@@ -213,16 +243,17 @@ var SN=STATES.map(function(s){return s.n;}),CN=STATES.map(function(s){return s.c
 var FACH=null;
 function home(){
   app.textContent="";
-  app.appendChild(h("div",{"class":"top"},[h("div",{"class":"flag"}),h("div",null,[h("h1",{text:"Leanders Lern-Expedition"}),h("div",{"class":"sub",text:"Politische Bildung · Deutsch"})])]));
+  app.appendChild(h("div",{"class":"top"},[h("div",{"class":"flag"}),h("div",null,[h("h1",{text:"Leanders Lern-Expedition"}),h("div",{"class":"sub",text:"Politische Bildung · Deutsch · Englisch"})])]));
   if(!FACH){
     app.appendChild(h("div",{"class":"pick-q",text:"Was willst du heute üben?"}));
     var g=h("div",{"class":"picker"});
-    [["pb","🗺️","Politische Bildung","Bundesländer · Hauptstädte · Nachbarländer"],["de","✍️","Deutsch","s, ss oder ß · das oder dass"]].forEach(function(f){
+    [["pb","🗺️","Politische Bildung","Bundesländer · Hauptstädte · Nachbarländer"],["de","✍️","Deutsch","s, ss oder ß · das oder dass"],["en","🇬🇧","Englisch","Schularbeit 2. Dezember · Grammatik + Wörter"]].forEach(function(f){
       g.appendChild(h("button",{"class":"pick",onclick:function(){FACH=f[0];home();}},[h("span",{"class":"pick-ico",text:f[1]}),h("b",{text:f[2]}),h("span",{"class":"s",text:f[3]})]));});
     app.appendChild(g);window.scrollTo(0,0);return;
   }
-  app.appendChild(h("div",{"class":"row",style:"justify-content:space-between"},[h("button",{"class":"link",style:"font-size:16px",text:"← Fach wechseln",onclick:function(){FACH=null;home();}}),h("b",{text:FACH==="de"?"✍️ Deutsch":"🗺️ Politische Bildung"}),h("span")]));
+  app.appendChild(h("div",{"class":"row",style:"justify-content:space-between"},[h("button",{"class":"link",style:"font-size:16px",text:"← Fach wechseln",onclick:function(){FACH=null;home();}}),h("b",{text:FACH==="de"?"✍️ Deutsch":FACH==="en"?"🇬🇧 Englisch":"🗺️ Politische Bildung"}),h("span")]));
   if(FACH==="de"){deHome();window.scrollTo(0,0);return;}
+  if(FACH==="en"){enHome();window.scrollTo(0,0);return;}
   var mb=h("div",{"class":"card mapbox"});var ref=makeMap({labels:true,nbLabels:true,caps:true});mb.appendChild(ref.svg);app.appendChild(mb);
   var a=count(S.st,SN),b=count(S.cap,SN),c=count(S.nb,NN),d=count(S.w,SN);
   var total=a+b+c+d,max=9+9+8+9;
@@ -521,6 +552,355 @@ function dPlay(mode){
   }
   show();
 }
+
+/* ================= ENGLISCH: Schularbeit 2.12.2026 ================= */
+S.en=S.en||{};
+function chips(a){return "<div class=\"ex\">"+a.map(function(x){return "<span class=\"chip\">"+x+"</span>";}).join("")+"</div>";}
+function rows(a){return "<table class=\"list\">"+a.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>";}).join("")+"</table>";}
+function sayEN(t){try{if(!window.speechSynthesis)return false;var u=new SpeechSynthesisUtterance(t);var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});
+  u.lang="en-GB";if(vs.length)u.voice=vs.filter(function(v){return v.lang==="en-GB";})[0]||vs[0];u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true;}catch(e){return false;}}
+// Antworten vergleichen: Groß/klein, Satzzeichen und Kurzformen (don't = do not) egal
+function nEN(s){s=(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:]/g," ").replace(/\s+/g," ").trim();
+  s=s.replace(/\b(don|doesn|isn|aren|mustn|can)t\b/g,"$1't").replace(/\bim\b/g,"i'm"); // Apostroph vergessen? Zählt trotzdem
+  return s.replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not").replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not")
+   .replace(/\bmustn't\b/g,"must not").replace(/\bcan't\b/g,"cannot").replace(/\bi'm\b/g,"i am").replace(/\b(you|we|they)'re\b/g,"$1 are")
+   .replace(/\b(he|she|it|what|where|who|that|there)'s\b/g,"$1 is");}
+
+// Aufgaben: t = Aufgabe (Deutsch), s = Satz (___ = Lücke), a = richtige Antwort, o = Knöpfe (ohne o = selber schreiben), y = Erklärung, alt = weitere richtige Antworten
+var T_PICK="Was passt in die Lücke?",T_RIGHT="Welcher Satz ist richtig?",T_FORM="Schreib die richtige Form.";
+var EN=[
+{id:"pc",ico:"⏱️",t:"Simple oder Continuous?",sub:"Present Simple und Present Continuous",
+ learn:[
+ "<h3>🔁 Present Simple – passiert immer wieder</h3><p>Für Gewohnheiten, Hobbys, den Stundenplan und Dinge, die immer so sind.</p>"+
+ "<div class=\"form\">I / you / we / they <b class=\"k\">play</b><br>he / she / it <b class=\"k\">plays</b></div><span class=\"motto\">He, she, it – das s muss mit!</span>"+
+ rows([["watch → watch<b>es</b>","nach s, sh, ch, x, o → <b>-es</b> (go → goes)"],["study → stud<b>ies</b>","Mitlaut + y → <b>-ies</b>"],["play → play<b>s</b>","Selbstlaut + y → nur -s"],["have → <b>has</b>","Ausnahme!"]])+
+ "<p><b>Signalwörter:</b></p>"+chips(["always","usually","often","sometimes","never","every day","on Mondays","at the weekend"]),
+ "<h3>▶️ Present Continuous – passiert gerade jetzt</h3><p>Für alles, was genau in diesem Moment passiert.</p>"+
+ "<div class=\"form\"><b class=\"k\">am / is / are</b> + Verb + <b class=\"k\">-ing</b><br>I <b class=\"k\">am</b> play<b class=\"k\">ing</b> · he/she/it <b class=\"k\">is</b> play<b class=\"k\">ing</b> · you/we/they <b class=\"k\">are</b> play<b class=\"k\">ing</b></div>"+
+ rows([["make → mak<b>ing</b>","stummes e fällt weg"],["swim → swim<b>m</b>ing","kurzer Laut: Mitlaut verdoppeln (run → running, sit → sitting)"],["lie → l<b>y</b>ing","ie → y"]])+
+ "<p><b>Signalwörter:</b></p>"+chips(["now","right now","at the moment","today","Look!","Listen!","Be quiet!"]),
+ "<h3>⚖️ Der Unterschied</h3>"+rows([["I play football <b>every Saturday</b>.","immer wieder → Simple"],["I <b>am playing</b> football <b>now</b>.","gerade jetzt → Continuous"]])+
+ "<p>Frag dich: <b>Passiert das gerade jetzt?</b> → -ing. <b>Passiert es regelmäßig?</b> → Simple.</p>",
+ "<h3>🚫 Diese Verben mögen kein -ing</h3><p>like, love, hate, want, need, know, understand</p><p><span class=\"yes\">I like pizza.</span> <span class=\"no\">I'm liking pizza.</span></p>"],
+ items:[
+ {s:"Look! The baby ___ .",a:"is sleeping",o:["sleeps","is sleeping","sleep"],y:"„Look!“ → passiert gerade → Continuous."},
+ {s:"My dad ___ to work every day.",a:"goes",o:["go","goes","is going"],y:"„every day“ → Simple. He → das s muss mit: go → goes."},
+ {s:"Listen! Someone ___ the piano.",a:"is playing",o:["plays","is playing","play"],y:"„Listen!“ → passiert gerade → Continuous."},
+ {s:"We ___ football on Saturdays.",a:"play",o:["play","plays","are playing"],y:"„on Saturdays“ = jeden Samstag → Simple. Bei we kein -s."},
+ {s:"Leander ___ his homework at the moment.",a:"is doing",o:["does","is doing","do"],y:"„at the moment“ → Continuous."},
+ {s:"She usually ___ cornflakes for breakfast.",a:"eats",o:["eats","is eating","eat"],y:"„usually“ → Simple. She → eats."},
+ {s:"I ___ my grandma now.",a:"am visiting",o:["visit","am visiting","is visiting"],y:"„now“ → Continuous. Bei I: am."},
+ {s:"The sun ___ in the east.",a:"rises",o:["rises","is rising","rise"],y:"Das ist immer so → Simple."},
+ {s:"They ___ TV right now.",a:"are watching",o:["watch","are watching","is watching"],y:"„right now“ → Continuous. Bei they: are."},
+ {s:"Tom never ___ coffee.",a:"drinks",o:["drinks","is drinking","drink"],y:"„never“ → Simple. Tom (= he) → drinks."},
+ {s:"I ___ pizza. It's my favourite food.",a:"love",o:["love","am loving","loves"],y:"love mag kein -ing → Simple."},
+ {s:"Be quiet! The teacher ___ .",a:"is talking",o:["talks","is talking","talk"],y:"„Be quiet!“ → passiert gerade → Continuous."},
+ {t:T_FORM,s:"He ___ (watch) TV every evening.",a:"watches",y:"„every evening“ → Simple. Nach ch kommt -es: watches."},
+ {t:T_FORM,s:"My sister ___ (study) English every day.",a:"studies",y:"Simple, she → -s. Mitlaut + y → -ies: studies."},
+ {t:T_FORM,s:"Look! The dog ___ (run) in the garden.",a:"is running",y:"„Look!“ → Continuous. run → running (n verdoppeln)."},
+ {t:T_FORM,s:"We ___ (have) lunch at the moment.",a:"are having",y:"„at the moment“ → Continuous. have → having (e fällt weg)."},
+ {t:T_FORM,s:"She ___ (have) two brothers.",a:"has",y:"Das ist immer so → Simple. he/she/it: have → has."},
+ {t:T_FORM,s:"I ___ (write) a message right now.",a:"am writing",y:"„right now“ → Continuous. write → writing (e fällt weg)."}
+ ]},
+{id:"qn",ico:"❓",t:"Fragen & Verneinung",sub:"do / does / don't / doesn't · am / is / are",
+ learn:[
+ "<h3>🔁 Simple: Fragen mit do / does</h3><div class=\"form\"><b class=\"k\">Do</b> I / you / we / they play?<br><b class=\"k\">Does</b> he / she / it play?</div>"+
+ "<p>Bei <b>does</b> wandert das s zu does – das Verb bleibt in der Grundform!</p><p><span class=\"yes\">Does she play?</span> <span class=\"no\">Does she plays?</span></p>",
+ "<h3>🔁 Simple: Verneinung mit don't / doesn't</h3><div class=\"form\">I / you / we / they <b class=\"k\">don't</b> play <span class=\"muted\">(= do not)</span><br>he / she / it <b class=\"k\">doesn't</b> play <span class=\"muted\">(= does not)</span></div>"+
+ "<p><span class=\"yes\">He doesn't like fish.</span> <span class=\"no\">He doesn't likes fish.</span></p>"+
+ "<p><b>Kurzantworten:</b></p>"+rows([["Do you like dogs?","Yes, I do. / No, I don't."],["Does she like dogs?","Yes, she does. / No, she doesn't."]]),
+ "<h3>▶️ Continuous: mit am / is / are</h3><div class=\"form\">Frage: <b class=\"k\">Is</b> he playing? <b class=\"k\">Are</b> you playing?<br>Nein: I'<b class=\"k\">m not</b> · he <b class=\"k\">isn't</b> · they <b class=\"k\">aren't</b> playing</div>"+
+ rows([["Is it raining?","Yes, it is. / No, it isn't."],["Are they sleeping?","Yes, they are. / No, they aren't."]]),
+ "<h3>💡 Bei am / is / are kein do!</h3><p><span class=\"yes\">Are you tired?</span> <span class=\"no\">Do you be tired?</span></p><p><span class=\"yes\">She isn't at home.</span></p>"+
+ "<p><b>Satzbau einer Frage:</b></p><div class=\"form\">(Fragewort) + do/does + wer + Verb + Rest<br>Where <b class=\"k\">does</b> Tom live?</div>"],
+ items:[
+ {s:"___ you like pizza?",a:"Do",o:["Do","Does","Are"],y:"you → Do."},
+ {s:"___ your brother play football?",a:"Does",o:["Do","Does","Is"],y:"your brother = he → Does."},
+ {s:"___ they playing outside now?",a:"Are",o:["Do","Are","Does"],y:"„now“ + playing → Continuous → Are."},
+ {s:"She ___ like spinach.",a:"doesn't",o:["don't","doesn't","isn't"],y:"she → doesn't + Grundform."},
+ {s:"I ___ watching TV at the moment.",a:"am not",o:["don't","am not","doesn't"],y:"watching → Continuous → I am not."},
+ {s:"Does he ___ in Gmunden?",a:"live",o:["live","lives","living"],y:"Nach does steht die Grundform – das s ist schon bei does."},
+ {s:"We ___ go to school on Sundays.",a:"don't",o:["don't","doesn't","aren't"],y:"we → don't."},
+ {s:"What ___ you doing?",a:"are",o:["do","are","does"],y:"doing → Continuous → are."},
+ {s:"Is it raining? – No, it ___ .",a:"isn't",o:["doesn't","isn't","don't"],y:"Frage mit is → Antwort mit isn't."},
+ {s:"Do you have a pet? – Yes, I ___ .",a:"do",o:["do","am","have"],y:"Frage mit do → Antwort mit do."},
+ {s:"Does Anna like horses? – No, she ___ .",a:"doesn't",o:["doesn't","isn't","don't"],y:"Frage mit does → Antwort mit doesn't."},
+ {s:"My parents ___ working today.",a:"aren't",o:["isn't","aren't","don't"],y:"my parents = they, working → aren't."},
+ {t:T_RIGHT,s:"",a:"Does she play tennis?",o:["Does she plays tennis?","Does she play tennis?","Do she play tennis?"],y:"she → Does, und das Verb ohne s."},
+ {t:T_RIGHT,s:"",a:"He doesn't like fish.",o:["He don't like fish.","He doesn't likes fish.","He doesn't like fish."],y:"he → doesn't + Grundform (like)."},
+ {t:"Verneine den Satz.",s:"She plays the guitar.",a:"She doesn't play the guitar.",ph:"ganzen Satz schreiben",y:"she → doesn't + play (ohne s)."},
+ {t:"Mach eine Frage daraus.",s:"He is sleeping.",a:"Is he sleeping?",ph:"ganzen Satz schreiben",y:"Bei is: einfach umdrehen → Is he …?"},
+ {t:"Mach eine Frage daraus.",s:"They live in Linz.",a:"Do they live in Linz?",ph:"ganzen Satz schreiben",y:"they → Do they live …?"},
+ {t:"Mach eine Frage daraus.",s:"Tom works in a hospital.",a:"Does Tom work in a hospital?",ph:"ganzen Satz schreiben",y:"Tom = he → Does … work (s wandert zu does)."},
+ {t:"Verneine den Satz.",s:"We are playing a game.",a:"We aren't playing a game.",ph:"ganzen Satz schreiben",y:"Continuous → are + not → aren't."}
+ ]},
+{id:"af",ico:"📊",t:"Adverbs of frequency",sub:"always · usually · often · sometimes · never",
+ learn:[
+ "<h3>📊 Wie oft?</h3><div class=\"scale\">"+[["always","immer",100],["usually","normalerweise",90],["often","oft",70],["sometimes","manchmal",50],["rarely","selten",10],["never","nie",0]].map(function(r){
+   return "<b>"+r[0]+"</b><div><div class=\"bar\"><i style=\"width:"+Math.max(r[2],2)+"%\"></i></div><span class=\"small muted\">"+r[1]+"</span></div><span class=\"small tnum\">"+r[2]+" %</span>";}).join("")+"</div>",
+ "<h3>📍 Wo steht das Wort?</h3><span class=\"motto\">Bei be dahinter, sonst davor!</span>"+
+ "<p><b>1. Vor dem Verb:</b></p><div class=\"form\">I <b class=\"k\">often</b> play football.<br>She <b class=\"k\">never</b> eats fish.</div>"+
+ "<p><b>2. Nach am / is / are:</b></p><div class=\"form\">I am <b class=\"k\">always</b> hungry.<br>He is <b class=\"k\">never</b> late.</div>"+
+ "<p><span class=\"yes\">I often play tennis.</span> <span class=\"no\">I play often tennis.</span></p><p>Das -s bleibt am Verb: She always get<b>s</b> up early.</p>",
+ "<h3>🔄 How often?</h3>"+rows([["every day","jeden Tag"],["once a week","einmal pro Woche"],["twice a month","zweimal im Monat"],["three times a year","dreimal im Jahr"]])+
+ "<p>Diese stehen am <b>Satzende</b>: I play tennis twice a week.</p>"],
+ items:[
+ {s:"I ___ brush my teeth in the evening. (100 %)",a:"always",o:["always","sometimes","never"],y:"100 % = always."},
+ {s:"Tom ___ eats vegetables. He hates them! (0 %)",a:"never",o:["never","often","usually"],y:"0 % = never."},
+ {s:"We ___ go to the cinema. (50 %)",a:"sometimes",o:["sometimes","always","never"],y:"50 % = sometimes."},
+ {s:"She is ___ happy. (90 %)",a:"usually",o:["usually","rarely","never"],y:"90 % = usually."},
+ {s:"It ___ snows in Vienna in July. (10 %)",a:"rarely",o:["rarely","often","always"],y:"10 % = rarely (selten)."},
+ {t:T_RIGHT,s:"",a:"I often play tennis.",o:["I play often tennis.","I often play tennis.","Often I tennis play."],y:"Vor dem Verb: often play."},
+ {t:T_RIGHT,s:"",a:"She is always late.",o:["She always is late.","She is always late.","Always she late is."],y:"Nach is: is always."},
+ {t:T_RIGHT,s:"",a:"They are never tired.",o:["They never are tired.","They are never tired.","They are tired never."],y:"Nach are: are never."},
+ {t:T_RIGHT,s:"",a:"My dad usually drives to work.",o:["My dad usually drives to work.","My dad drives usually to work.","Usually my dad to work drives."],y:"Vor dem Verb: usually drives."},
+ {s:"How often do you go swimming? – ___ a week.",a:"Once",o:["Once","One","First"],y:"einmal = once, zweimal = twice."},
+ {s:"I play the piano ___ a week. (2×)",a:"twice",o:["twice","two","second"],y:"zweimal = twice."},
+ {s:"Max ___ late for school. (70 %)",a:"is often",o:["is often","often is","often"],y:"Bei be dahinter: is often."},
+ {s:"We ___ breakfast together. (90 %)",a:"usually have",o:["usually have","have usually","usually has"],y:"Vor dem Verb, und bei we kein s."},
+ {s:"My cat ___ on the sofa. (100 %)",a:"always sleeps",o:["always sleeps","sleeps always","always sleep"],y:"Vor dem Verb – und my cat = it → sleeps."},
+ {t:"Bau das Wort in Klammern ein.",s:"I eat fish. (never)",a:"I never eat fish.",ph:"ganzen Satz schreiben",y:"Vor dem Verb: never eat."},
+ {t:"Bau das Wort in Klammern ein.",s:"He is tired. (often)",a:"He is often tired.",ph:"ganzen Satz schreiben",y:"Nach is: is often."},
+ {t:"Bau das Wort in Klammern ein.",s:"She plays computer games. (sometimes)",a:"She sometimes plays computer games.",alt:["Sometimes she plays computer games."],ph:"ganzen Satz schreiben",y:"Vor dem Verb: sometimes plays."},
+ {t:"Bau das Wort in Klammern ein.",s:"We are at home on Sundays. (usually)",a:"We are usually at home on Sundays.",ph:"ganzen Satz schreiben",y:"Nach are: are usually."}
+ ]},
+{id:"qw",ico:"🔎",t:"Question words",sub:"who · what · where · when · why · how …",
+ learn:[
+ "<h3>🔎 Die Fragewörter</h3>"+rows([["<b>who</b>","wer"],["<b>what</b>","was"],["<b>where</b>","wo, wohin"],["<b>when</b>","wann"],["<b>why</b>","warum → Antwort mit <i>because</i>"],["<b>how</b>","wie"],["<b>which</b>","welche/r/s (Auswahl)"],["<b>whose</b>","wessen, wem gehört"],
+   ["<b>how often</b>","wie oft"],["<b>how old</b>","wie alt"],["<b>how many</b>","wie viele (zählbar)"],["<b>how much</b>","wie viel (Preis)"],["<b>what time</b>","um wie viel Uhr"]]),
+ "<h3>🧱 So baust du die Frage</h3><div class=\"form\">Fragewort + <b class=\"k\">do/does</b> + wer + Verb?<br>Where <b class=\"k\">do</b> you live?<br>What <b class=\"k\">does</b> she like?</div>"+
+ "<div class=\"form\">Fragewort + <b class=\"k\">am/is/are</b> …?<br>Why <b class=\"k\">are</b> you crying?<br>Who <b class=\"k\">is</b> that?</div>"+
+ "<p><span class=\"yes\">Where do you live?</span> <span class=\"no\">Where you live?</span></p>",
+ "<h3>⚠️ Verwechslungsgefahr</h3>"+rows([["<b>who</b> = wer","<b>where</b> = wo"],["<b>whose</b> = wessen","<b>who's</b> = who is"],["<b>which</b> = welche (Auswahl)","<b>what</b> = was (offen)"]])],
+ items:[
+ {s:"___ do you live? – In Grünau.",a:"Where",o:["Where","When","Who"],y:"Ort → where (wo)."},
+ {s:"___ is your birthday? – In May.",a:"When",o:["When","Where","What"],y:"Zeit → when (wann)."},
+ {s:"___ is that man? – He's my uncle.",a:"Who",o:["Who","Whose","How"],y:"Person → who (wer)."},
+ {s:"___ are you crying? – Because I hurt my knee.",a:"Why",o:["Why","What","How"],y:"Antwort mit because → why (warum)."},
+ {s:"___ do you go to school? – By bus.",a:"How",o:["How","Where","When"],y:"Wie? → how."},
+ {s:"___ bag is this? – It's Lisa's.",a:"Whose",o:["Whose","Who","Which"],y:"Wem gehört es? → whose (wessen)."},
+ {s:"___ do you play football? – Twice a week.",a:"How often",o:["How often","How much","When"],y:"Wie oft? → how often."},
+ {s:"___ colour do you like – red or blue?",a:"Which",o:["Which","Who","Where"],y:"Auswahl (rot oder blau) → which."},
+ {s:"___ is your favourite food? – Pizza.",a:"What",o:["What","Who","Which"],y:"Was? → what."},
+ {s:"___ old are you? – I'm 12.",a:"How",o:["How","What","Who"],y:"wie alt → how old."},
+ {s:"___ brothers have you got? – Two.",a:"How many",o:["How many","How much","How often"],y:"zählbar (1, 2, 3 Brüder) → how many."},
+ {s:"___ is this T-shirt? – 15 euros.",a:"How much",o:["How much","How many","What"],y:"Preis → how much."},
+ {s:"___ time do you get up? – At 6.30.",a:"What",o:["What","When","How"],y:"um wie viel Uhr → what time."},
+ {s:"___ does your mum work? – In a hospital.",a:"Where",o:["Where","Who","Why"],y:"Ort → where."},
+ {t:T_RIGHT,s:"",a:"Where do you live?",o:["Where you live?","Where do you live?","Where does you live?"],y:"Fragewort + do + you + Verb."},
+ {t:T_RIGHT,s:"",a:"What does she do in the evening?",o:["What does she do in the evening?","What she does in the evening?","What do she do in the evening?"],y:"she → does, Verb in der Grundform."},
+ {t:"Schreib das passende Fragewort.",s:"___ is your teacher? – Mrs Berger.",a:"Who",y:"Person → who."},
+ {t:"Schreib das passende Fragewort.",s:"___ do you get up? – At seven o'clock.",a:"When",alt:["What time"],y:"Zeit → when (oder what time)."}
+ ]},
+{id:"po",ico:"👜",t:"my, your, his, her …",sub:"Possessive pronouns – wem gehört was?",
+ learn:[
+ "<h3>👜 Wem gehört es?</h3>"+rows([["I → <b>my</b>","my bag (meine Tasche)"],["you → <b>your</b>","your bag (deine Tasche)"],["he → <b>his</b>","his bag (seine Tasche)"],["she → <b>her</b>","her bag (ihre Tasche)"],["it → <b>its</b>","its bowl (sein Napf – Tier/Ding)"],["we → <b>our</b>","our bag (unsere Tasche)"],["you → <b>your</b>","your bags (eure Taschen)"],["they → <b>their</b>","their bags (ihre Taschen)"]]),
+ "<h3>👦👧 his oder her?</h3><p>Es kommt auf den <b>Besitzer</b> an, nicht auf das Ding!</p><div class=\"form\">Tom and <b class=\"k\">his</b> sister (Tom = Junge)<br>Anna and <b class=\"k\">her</b> brother (Anna = Mädchen)</div>",
+ "<h3>⚠️ Verwechslungsgefahr</h3>"+rows([["<b>its</b> = sein/ihr (Tier, Ding)","<b>it's</b> = it is"],["<b>their</b> = ihr/ihre","<b>there</b> = dort · <b>they're</b> = they are"],["<b>your</b> = dein","<b>you're</b> = you are"]]),
+ "<h3>➕ Extra</h3><p><b>Lisa's bag</b> = Lisas Tasche ('s zeigt, wem es gehört).</p><p>Allein stehend: mine, yours, his, hers, ours, theirs<br>Is this your pen? – Yes, it's <b>mine</b>.</p>"],
+ items:[
+ {s:"I have a dog. ___ dog is called Rex.",a:"My",o:["My","Your","His"],y:"I → my."},
+ {s:"Tom has a bike. ___ bike is red.",a:"His",o:["His","Her","Its"],y:"Tom = Junge → his."},
+ {s:"Anna loves ___ cat.",a:"her",o:["his","her","their"],y:"Anna = Mädchen → her."},
+ {s:"We live in Gmunden. ___ house is near the lake.",a:"Our",o:["Our","Their","We"],y:"we → our."},
+ {s:"My grandparents have a farm. ___ farm is big.",a:"Their",o:["Their","There","They're"],y:"they → their (there = dort)."},
+ {s:"The dog is eating ___ food.",a:"its",o:["its","it's","his"],y:"Tier → its (ohne Apostroph! it's = it is)."},
+ {s:"Open ___ books, please.",a:"your",o:["your","you","you're"],y:"you → your."},
+ {s:"My brother and I share ___ room.",a:"our",o:["our","their","my"],y:"my brother and I = we → our."},
+ {s:"Mr Huber is a teacher. ___ students like him.",a:"His",o:["His","Her","Their"],y:"Mr Huber = Mann → his."},
+ {s:"This is Sophie. ___ mum is a doctor.",a:"Her",o:["Her","His","She"],y:"Sophie = Mädchen → her."},
+ {s:"The children are playing with ___ ball.",a:"their",o:["their","there","them"],y:"the children = they → their."},
+ {s:"Is this your pen? – Yes, it's ___ .",a:"mine",o:["mine","my","me"],y:"Allein stehend: mine."},
+ {s:"Whose bag is this? – It's ___ bag.",a:"Lisa's",o:["Lisa's","Lisas","Lisa"],y:"Lisas Tasche = Lisa's bag."},
+ {t:"Schreib das richtige Wort.",s:"She has a cat. ___ cat is black.",a:"Her",y:"she → her."},
+ {t:"Schreib das richtige Wort.",s:"They have a car. ___ car is new.",a:"Their",y:"they → their."},
+ {t:"Schreib das richtige Wort.",s:"He loves ___ mum.",a:"his",y:"he → his."},
+ {t:"Schreib das richtige Wort.",s:"We love ___ teacher.",a:"our",y:"we → our."}
+ ]},
+{id:"mv",ico:"⚠️",t:"must · mustn't · have to",sub:"Modal verbs (Buch S. 21) – die große Falle!",
+ learn:[
+ "<h3>✅ must / have to = müssen</h3><div class=\"form\">I <b class=\"k\">must</b> do my homework.<br>We <b class=\"k\">have to</b> wear a helmet.<br>She <b class=\"k\">has to</b> get up early.</div>"+
+ "<p>he / she / it → <b>has to</b> (das s muss mit!)</p><p>Nach must kommt die Grundform, ohne to:<br><span class=\"yes\">He must go.</span> <span class=\"no\">He must goes.</span> <span class=\"no\">He must to go.</span></p>",
+ "<h3>🚫 mustn't = darf nicht</h3><p>Ein <b>Verbot</b>. Es ist nicht erlaubt!</p><div class=\"form\">You <b class=\"k\">mustn't</b> run in the corridor.<br>You <b class=\"k\">mustn't</b> use your phone in class.</div><p class=\"small muted\">mustn't = must not</p>",
+ "<h3>🙂 don't have to = muss nicht</h3><p>Es ist <b>nicht nötig</b> – du darfst aber, wenn du willst.</p><div class=\"form\">It's Sunday. I <b class=\"k\">don't have to</b> get up early.<br>He <b class=\"k\">doesn't have to</b> wear a tie.</div>",
+ "!<h3>⚠️ Die große Falle</h3><span class=\"motto\">mustn't = darf nicht 🚫</span><span class=\"motto\" style=\"color:var(--ok)\">don't have to = muss nicht 🙂</span>"+
+ "<p>„Ich muss nicht“ ist auf Englisch <b>nie</b> mustn't!</p>"+rows([["You mustn't eat it.","Du darfst es nicht essen (sonst …!)"],["You don't have to eat it.","Du musst es nicht essen (ist ok)."]])+"",
+ "<h3>❓ Fragen</h3><div class=\"form\"><b class=\"k\">Do</b> you have to wear a uniform?<br><b class=\"k\">Does</b> she have to work at night?</div><p><b>Jobs:</b> A nurse has to work at night. Firefighters must be brave. Pilots mustn't drink alcohol.</p>"],
+ items:[
+ {s:"You ___ use your phone in class. It's not allowed!",a:"mustn't",o:["mustn't","don't have to"],y:"Nicht erlaubt → Verbot → mustn't."},
+ {s:"Tomorrow is Sunday. I ___ get up early.",a:"don't have to",o:["mustn't","don't have to"],y:"Nicht nötig → don't have to."},
+ {s:"Firefighters ___ be brave.",a:"have to",o:["have to","has to","don't have to"],y:"firefighters = they → have to."},
+ {s:"A nurse ___ work at night sometimes.",a:"has to",o:["has to","have to","mustn't"],y:"a nurse = she/he → has to."},
+ {s:"You ___ swim here – it's dangerous!",a:"mustn't",o:["mustn't","don't have to","must"],y:"Gefährlich, verboten → mustn't."},
+ {s:"It's free! You ___ pay.",a:"don't have to",o:["don't have to","mustn't"],y:"Gratis → nicht nötig zu zahlen → don't have to."},
+ {s:"Students ___ be quiet in the library.",a:"must",o:["must","mustn't","don't have to"],y:"Regel: leise sein → must."},
+ {s:"My dad ___ wear a tie at work. He can wear a T-shirt.",a:"doesn't have to",o:["doesn't have to","mustn't","don't have to"],y:"Nicht nötig + dad = he → doesn't have to."},
+ {s:"You ___ touch the oven. It's hot!",a:"mustn't",o:["mustn't","don't have to"],y:"Gefährlich → mustn't."},
+ {s:"___ you have to wear a uniform at school?",a:"Do",o:["Do","Does","Must"],y:"you → Do you have to …?"},
+ {s:"She must ___ her homework.",a:"do",o:["do","does","to do"],y:"Nach must: Grundform, ohne to, ohne s."},
+ {s:"Pilots ___ drink alcohol before a flight.",a:"mustn't",o:["mustn't","don't have to"],y:"Verboten → mustn't."},
+ {s:"We ___ bring food to the party. There's a lot!",a:"don't have to",o:["don't have to","mustn't"],y:"Es gibt genug → nicht nötig → don't have to."},
+ {t:"Was bedeutet das?",s:"You mustn't …",a:"Du darfst nicht …",o:["Du darfst nicht …","Du musst nicht …","Du musst …"],y:"mustn't = darf nicht (Verbot)!"},
+ {t:"Was bedeutet das?",s:"You don't have to …",a:"Du musst nicht …",o:["Du darfst nicht …","Du musst nicht …","Du musst …"],y:"don't have to = muss nicht (nicht nötig)."},
+ {s:"At a taster course you ___ arrive on time.",a:"have to",o:["have to","don't have to","mustn't"],y:"Pünktlich sein ist Pflicht → have to."},
+ {t:"Schreib must, mustn't oder don't have to.",s:"Stop! You ___ cross the road. The light is red!",a:"mustn't",y:"Rot = verboten → mustn't."},
+ {t:"Schreib must, mustn't oder don't have to.",s:"There's no school today. We ___ do homework.",a:"don't have to",y:"Nicht nötig → don't have to."}
+ ]}
+];
+EN.forEach(function(tp){tp.items.forEach(function(q,i){q.id=tp.id+i;});});
+
+/* ----- Uhrzeit ----- */
+var NUMW=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+function hr(x){x=((x-1)%12+12)%12+1;return x;}
+function timeText(hh,mm){var h1=hr(hh),h2=hr(hh+1);
+  if(mm===0)return NUMW[h1]+" o'clock";if(mm===15)return "quarter past "+NUMW[h1];if(mm===30)return "half past "+NUMW[h1];if(mm===45)return "quarter to "+NUMW[h2];
+  var w={5:"five",10:"ten",20:"twenty",25:"twenty-five"};return mm<30?w[mm]+" past "+NUMW[h1]:w[60-mm]+" to "+NUMW[h2];}
+function digi(hh,mm){return hr(hh)+":"+(mm<10?"0":"")+mm;}
+function clockSVG(hh,mm){var s="<svg class=\"clock\" viewBox=\"0 0 200 200\" role=\"img\" aria-label=\"Uhr\"><circle class=\"face\" cx=\"100\" cy=\"100\" r=\"92\"/>";
+  for(var i=0;i<12;i++){var a=i*Math.PI/6;s+="<line class=\"tk\" x1=\""+(100+80*Math.sin(a))+"\" y1=\""+(100-80*Math.cos(a))+"\" x2=\""+(100+88*Math.sin(a))+"\" y2=\""+(100-88*Math.cos(a))+"\"/>";
+    s+="<text class=\"num\" x=\""+(100+68*Math.sin(a))+"\" y=\""+(100-68*Math.cos(a))+"\">"+(i||12)+"</text>";}
+  var am=mm*Math.PI/30,ah=((hh%12)+mm/60)*Math.PI/6;
+  s+="<line class=\"hh\" x1=\"100\" y1=\"100\" x2=\""+(100+36*Math.sin(ah))+"\" y2=\""+(100-36*Math.cos(ah))+"\"/>";
+  s+="<line class=\"mh\" x1=\"100\" y1=\"100\" x2=\""+(100+54*Math.sin(am))+"\" y2=\""+(100-54*Math.cos(am))+"\"/><circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"var(--ink)\"/></svg>";return s;}
+var TIMES=[[7,15],[7,30],[7,45],[8,5],[8,50],[9,0],[10,20],[11,35],[6,30],[12,45],[3,10],[4,40],[2,25],[5,55],[1,30],[6,15]];
+function tq(t,i){var hh=t[0],mm=t[1],ans=timeText(hh,mm),c=[ans];
+  function add(x){if(c.indexOf(x)<0)c.push(x);}
+  if(mm===30)add(timeText(hh+1,30));            // die „halb acht“-Falle
+  if(mm!==0&&mm!==30)add(timeText(hh,60-mm));    // past/to vertauscht
+  add(timeText(hh+1,mm));add(timeText(hh-1,mm));
+  var why=mm===30?"half past "+NUMW[hr(hh)]+" = "+digi(hh,mm)+" (Achtung: nicht „halb "+NUMW[hr(hh)]+"“ wie im Deutschen!)":mm>30?"Mehr als halb → „to“ die nächste Stunde.":mm===0?"Volle Stunde → o'clock.":"Bis halb → „past“ die Stunde.";
+  if(i%2)return {t:"Wie spät ist es?",clock:clockSVG(hh,mm),a:ans,o:shuffle(c.slice(0,3)),y:why,id:"t"+digi(hh,mm),en:true};
+  var d=[digi(hh,mm)];[[hh+1,mm],[hh,60-mm],[hh-1,mm]].forEach(function(x){var v=digi(x[0],x[1]%60);if(d.indexOf(v)<0&&d.length<3)d.push(v);});
+  return {t:"Welche Uhrzeit ist das?",s:"<b>"+ans+"</b>",a:digi(hh,mm),o:shuffle(d),y:why,id:"t"+digi(hh,mm),say:ans};}
+
+/* ----- Wortschatz ----- */
+var VOC={
+ "Classroom":[["Darf ich bitte aufs Klo gehen?","May I go to the toilet, please?"],["Wie sagt man … auf Englisch?","How do you say … in English?"],["Ich verstehe das nicht.","I don't understand."],["Können Sie das bitte wiederholen?","Can you repeat that, please?"],["Was bedeutet …?","What does … mean?"],["Wie schreibt man das?","How do you spell that?"],["Entschuldigung, ich bin zu spät.","Sorry, I'm late."],["Ich habe meine Hausübung vergessen.","I've forgotten my homework."],["Welche Seite?","Which page?"],["Kann ich mir einen Stift ausborgen?","Can I borrow a pen?"]],
+ "Daily routines":[["aufwachen","wake up"],["aufstehen","get up"],["duschen","have a shower"],["Zähne putzen","brush my teeth"],["sich anziehen","get dressed"],["frühstücken","have breakfast"],["zur Schule gehen","go to school"],["nach Hause kommen","come home"],["Hausübung machen","do my homework"],["ins Bett gehen","go to bed"]],
+ "Jobs":[["Arzt / Ärztin","doctor"],["Krankenpfleger/in","nurse"],["Feuerwehrmann/-frau","firefighter"],["Polizist/in","police officer"],["Koch / Köchin","cook"],["Mechaniker/in","mechanic"],["Tischler/in","carpenter"],["Friseur/in","hairdresser"],["Bauer / Bäuerin","farmer"],["Verkäufer/in","shop assistant"],["Tierarzt/-ärztin","vet"],["Elektriker/in","electrician"],["Fischer/in","fisherman"],["Holzfäller/in","logger"],["Dachdecker/in","roofer"]],
+ "Job words":[["Vorteil","advantage"],["Nachteil","disadvantage"],["Gehalt","salary"],["Vorstellungsgespräch","job interview"],["Schnupperlehre","taster course"],["gefährlich","dangerous"],["gut bezahlt","well-paid"],["Arbeitszeiten","working hours"],["im Team arbeiten","work in a team"],["sich bewerben","apply for a job"]],
+ "Body":[["Kopf","head"],["Schulter","shoulder"],["Knie","knee"],["Zehe","toe"],["Hals (außen)","neck"],["Bauch","stomach"],["Rücken","back"],["Ellbogen","elbow"],["Knöchel","ankle"],["Auge","eye"],["Ohr","ear"],["Mund","mouth"],["Zahn / Zähne","tooth / teeth"],["Fuß / Füße","foot / feet"],["Bein","leg"],["Brust","chest"]],
+ "At the doctor's":[["Kopfweh","headache"],["Bauchweh","stomachache"],["Halsweh","sore throat"],["Fieber","temperature"],["Husten","cough"],["eine Erkältung","a cold"],["Was fehlt dir?","What's the matter?"],["Es tut weh.","It hurts."],["Ich fühle mich krank.","I feel ill."],["Tabletten","tablets"],["Termin","appointment"],["Bleib im Bett!","Stay in bed!"],["Gute Besserung!","Get well soon!"]]
+};
+var VCATS=Object.keys(VOC),VALL=[];VCATS.forEach(function(c){VOC[c].forEach(function(v){VALL.push({de:v[0],en:v[1],c:c});});});
+function vq(v,i){var pool=VALL.filter(function(x){return x.c===v.c&&x!==v;});var o=pick(pool,2,[]);
+  if(i%3===2)return {t:"Was heißt das auf Deutsch?",s:"<b>"+v.en+"</b>",a:v.de,o:shuffle([v.de].concat(o.map(function(x){return x.de;}))),y:v.en+" = "+v.de,id:"v"+v.en,say:v.en};
+  return {t:"Wie sagt man das auf Englisch?",s:"<b>"+v.de+"</b>",a:v.en,o:shuffle([v.en].concat(o.map(function(x){return x.en;}))),y:v.de+" = "+v.en,id:"v"+v.en,en:true};}
+
+/* ----- Englisch-Startseite ----- */
+function enGot(list){return list.filter(function(q){return S.en[q.id];}).length;}
+function daysLeft(){var d=Math.ceil((new Date(2026,11,2)-new Date(new Date().toDateString()))/864e5);return d;}
+function enHome(){
+  var d=daysLeft();
+  var all=0,got=0;EN.forEach(function(tp){all+=tp.items.length;got+=enGot(tp.items);});
+  app.appendChild(h("div",{"class":"card"},[
+    d>0?h("div",{"class":"count",text:"📅 Noch "+d+(d===1?" Tag":" Tage")+" bis zur Schularbeit (2. Dezember)"}):d===0?h("div",{"class":"count",text:"📅 Heute ist Schularbeit – du schaffst das! 💪"}):null,
+    h("div",{"class":"row",style:"justify-content:space-between;margin-top:8px"},[h("b",{text:"Deine Grammatik-Sterne"}),h("span",{"class":"tnum",text:got+" / "+all+" ⭐"})]),
+    h("div",{"class":"meter"},[h("i",{style:"width:"+Math.round(got/all*100)+"%"})]),
+    S.enBest!=null?h("div",{"class":"small muted",style:"margin-top:6px",text:"Bester Englisch-Test: "+S.enBest+" von 20"}):null]));
+  app.appendChild(h("div",{"class":"small muted",style:"text-align:center",text:"Tipp: Erst die Erklärung lesen, dann üben. Jede richtige Aufgabe = 1 Stern."}));
+  var st=h("div",{"class":"stations"});
+  function station(ico,title,sub,stars,fn){return h("button",{"class":"station",onclick:fn},[h("span",{"class":"ico",text:ico}),h("span",null,[h("b",{text:title}),h("span",{"class":"s",text:sub})]),h("span",{"class":"stars tnum",text:stars})]);}
+  EN.forEach(function(tp,i){st.appendChild(station(tp.ico,(i+1)+" · "+tp.t,tp.sub,enGot(tp.items)+"/"+tp.items.length+" ⭐",function(){enLesson(tp);}));});
+  st.appendChild(station("🕒","7 · Telling the time","Uhrzeit auf Englisch","",enTime));
+  st.appendChild(station("📚","8 · Wortschatz","Classroom · Routines · Jobs · Body · Doctor","",enVocab));
+  st.appendChild(station("🏆","Englisch-Test","20 Fragen gemischt – wie bei der Schularbeit",S.enBest!=null?S.enBest+"/20":"",function(){enPlay("test");}));
+  app.appendChild(st);
+}
+function enLesson(tp){
+  app.textContent="";window.scrollTo(0,0);app.appendChild(backBar(tp.t));
+  var go=function(){enPlay(tp.id);};
+  app.appendChild(h("button",{"class":"btn-main",text:"▶ Gleich üben ("+enGot(tp.items)+"/"+tp.items.length+" ⭐)",onclick:go}));
+  tp.learn.forEach(function(x){var w=x.charAt(0)==="!";app.appendChild(h("div",{"class":"card lesson"+(w?" warn":""),html:w?x.slice(1):x}));});
+  app.appendChild(h("button",{"class":"btn-main",text:"▶ Jetzt üben",onclick:go}));
+}
+function enTime(){
+  app.textContent="";window.scrollTo(0,0);app.appendChild(backBar("Telling the time"));
+  app.appendChild(h("button",{"class":"btn-main",text:"▶ Uhrzeit üben",onclick:function(){enPlay("time");}}));
+  app.appendChild(h("div",{"class":"card lesson",html:"<h3>🕒 So sagt man die Uhrzeit</h3>"+rows([["9:00","nine <b>o'clock</b>"],["9:05","five <b>past</b> nine"],["9:15","<b>quarter past</b> nine"],["9:20","twenty <b>past</b> nine"],["9:30","<b>half past</b> nine"],["9:40","twenty <b>to</b> ten"],["9:45","<b>quarter to</b> ten"],["9:55","five <b>to</b> ten"]])+
+   "<span class=\"motto\">Bis halb: past · ab halb: to</span>"}));
+  app.appendChild(h("div",{"class":"card lesson warn",html:"<h3>⚠️ Die halb-Falle</h3><p><b>half past seven</b> = 7:30 = auf Deutsch „halb <b>acht</b>“!</p><p>Im Englischen sagst du, wie viel <b>nach</b> der Stunde es ist.</p>"}));
+  app.appendChild(h("div",{"class":"card lesson",html:"<h3>➕ Gut zu wissen</h3><p>What time is it? – It's half past seven.<br>What time do you get up? – <b>At</b> seven o'clock.</p><p><b>a.m.</b> = vormittags (7 a.m.) · <b>p.m.</b> = nachmittags/abends (7 p.m.)</p><p>Einfach geht auch: 7:45 = seven forty-five.</p>"}));
+}
+var VSEL="all";
+function enVocab(){
+  app.textContent="";window.scrollTo(0,0);app.appendChild(backBar("Wortschatz"));
+  app.appendChild(h("div",{"class":"tip",text:"Welche Wörter willst du üben?"}));
+  var cats=h("div",{"class":"cats"});
+  [["all","Alle"]].concat(VCATS.map(function(c){return [c,c];})).forEach(function(c){cats.appendChild(h("button",{"class":VSEL===c[0]?"on":"",text:c[1],onclick:function(){VSEL=c[0];enVocab();}}));});
+  app.appendChild(cats);
+  var list=VSEL==="all"?VALL:VALL.filter(function(v){return v.c===VSEL;});
+  var g=list.filter(function(v){return S.en["v"+v.en];}).length;
+  app.appendChild(h("button",{"class":"btn-main",text:"▶ Üben ("+g+"/"+list.length+" ⭐)",onclick:function(){enPlay("voc");}}));
+  var t=h("table",{"class":"list"});
+  list.forEach(function(v){t.appendChild(h("tr",null,[h("td",{text:v.de}),h("td",null,[h("b",{text:v.en}),h("button",{"class":"say","aria-label":"Anhören",text:"🔊",onclick:function(){sayEN(v.en);}})])]));});
+  app.appendChild(h("div",{"class":"card lesson"},[h("h3",{text:"📖 Wörterliste"+(VSEL==="all"?"":" · "+VSEL)}),h("div",{"class":"small muted",text:"Tipp auf 🔊, dann hörst du das Wort."}),t]));
+}
+function prioQ(list,n){var a=shuffle(list.filter(function(q){return !S.en[q.id];})),b=shuffle(list.filter(function(q){return S.en[q.id];}));return a.concat(b).slice(0,n);}
+function enRound(mode){
+  if(mode==="time")return shuffle(TIMES).slice(0,8).map(tq);
+  if(mode==="voc"){var l=VSEL==="all"?VALL:VALL.filter(function(v){return v.c===VSEL;});
+    var a=shuffle(l.filter(function(v){return !S.en["v"+v.en];})),b=shuffle(l.filter(function(v){return S.en["v"+v.en];}));return a.concat(b).slice(0,10).map(vq);}
+  if(mode==="test"){var qs=[];EN.forEach(function(tp){qs=qs.concat(shuffle(tp.items).slice(0,3));});
+    qs.push(tq(shuffle(TIMES)[0],1));qs.push(vq(shuffle(VALL)[0],0));return shuffle(qs);}
+  var tp=EN.filter(function(x){return x.id===mode;})[0];
+  // gemischt: Knöpfe und Selberschreiben
+  return shuffle(prioQ(tp.items,10));
+}
+function enTitle(mode){if(mode==="test")return "Englisch-Test";if(mode==="time")return "Telling the time";if(mode==="voc")return "Wortschatz";return EN.filter(function(x){return x.id===mode;})[0].t;}
+function enPlay(mode){
+  var qs=enRound(mode),i=0,right=0,total=qs.length,isTest=mode==="test",wrongs=[],ttl=enTitle(mode);
+  function back(){if(isTest)home();else if(mode==="time")enTime();else if(mode==="voc")enVocab();else enLesson(EN.filter(function(x){return x.id===mode;})[0]);}
+  function bar(right){return h("div",{"class":"row",style:"justify-content:space-between"},[h("button",{"class":"link",style:"font-size:16px",text:"← Zurück",onclick:back}),h("b",{text:ttl}),right||h("span")]);}
+  function show(){
+    var q=qs[i];window.scrollTo(0,0);app.textContent="";
+    app.appendChild(bar(h("span",{"class":"small muted tnum",text:(i+1)+"/"+qs.length})));
+    app.appendChild(h("div",{"class":"qbar"},[h("i",{style:"width:"+Math.round(i/qs.length*100)+"%"})]));
+    var c=h("div",{"class":"card dq"},[h("div",{"class":"tip",text:q.t||T_PICK})]);
+    if(q.clock)c.appendChild(h("div",{html:q.clock}));
+    if(q.s)c.appendChild(h("div",{"class":"dshow sentence",html:q.s.replace("___","<span class=\"engap\">?</span>")}));
+    if(q.say)c.appendChild(h("button",{"class":"say",text:"🔊 anhören",onclick:function(){sayEN(q.say);}}));
+    app.appendChild(c);
+    var area=h("div",{style:"display:flex;flex-direction:column;gap:10px"});app.appendChild(area);
+    var fb=h("div");app.appendChild(fb);var locked=false;
+    if(q.o){var mx=Math.max.apply(null,q.o.map(function(x){return x.length;}));
+      var box=h("div",{"class":"opts"+(mx>13?" one":q.o.length===3?" three txt":"")});
+      q.o.forEach(function(o){var b=h("button",{text:o,onclick:function(){if(locked)return;var ok=o===q.a;b.classList.add(ok?"ok":"bad");if(!ok)[].forEach.call(box.children,function(x){if(x.textContent===q.a)x.classList.add("ok");});answer(ok,o);}});box.appendChild(b);});
+      area.appendChild(box);}
+    else{var inp=h("input",{"class":"answer",type:"text",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",lang:"en",placeholder:q.ph||"Lücke ausfüllen"});
+      var go=h("button",{"class":"btn-main",text:"Prüfen",onclick:function(){if(locked)return;var v=inp.value.trim();if(!v){inp.focus();return;}
+        var ok=[q.a].concat(q.alt||[]).some(function(x){return nEN(x)===nEN(v);});inp.classList.add(ok?"ok":"bad");answer(ok,v);}});
+      inp.addEventListener("keydown",function(e){if(e.key==="Enter")go.click();});area.appendChild(inp);area.appendChild(go);setTimeout(function(){inp.focus({preventScroll:true});},50);}
+    function answer(ok,given){
+      locked=true;if(ok){right++;S.en[q.id]=1;save();}else wrongs.push(q);
+      var full=q.s&&q.s.indexOf("___")>=0&&!q.clock?q.s.replace("___","<b>"+q.a+"</b>"):"<b>"+q.a+"</b>";
+      var box=h("div",{"class":"fb "+(ok?"ok":"bad")},[h("b",{text:ok?"✓ "+PRAISE[Math.floor(Math.random()*PRAISE.length)]:"Fast! Richtig ist:"}),
+        h("div",{html:full,style:"margin:4px 0"}),(!ok&&!q.o)?h("div",{"class":"small",text:"Du hast geschrieben: „"+given+"“"}):null,h("div",{"class":"small",text:"💡 "+q.y})]);
+      fb.appendChild(box);
+      if(!ok&&!isTest)qs.push(q);
+      var nx=h("button",{"class":"btn-main",style:"margin-top:10px",text:i+1<qs.length?"Weiter →":"Fertig",onclick:function(){i++;i<qs.length?show():end();}});
+      fb.appendChild(nx);setTimeout(function(){fb.scrollIntoView({behavior:"smooth",block:"nearest"});},30);
+    }
+  }
+  function end(){
+    window.scrollTo(0,0);app.textContent="";app.appendChild(bar());
+    var r=h("div",{"class":"card result"});
+    if(isTest){if(S.enBest==null||right>S.enBest)S.enBest=right;save();var lv=right>=17?"g":right>=12?"y":"r";
+      r.appendChild(h("div",{"class":"big tnum",text:right+" / "+total}));
+      r.appendChild(h("div",{"class":"ampel"},[h("i",{"class":"r"+(lv==="r"?" on":"")}),h("i",{"class":"y"+(lv==="y"?" on":"")}),h("i",{"class":"g"+(lv==="g"?" on":"")})]));
+      r.appendChild(h("div",{text:lv==="g"?"Super – du bist bereit für die Schularbeit! 🎉":lv==="y"?"Schon richtig gut! Schau dir die Fehler unten nochmal an.":"Lies die Erklärungen nochmal und übe die Stationen 1–6."}));
+      if(right===total)r.appendChild(h("span",{"class":"stamp",text:"English Star"}));
+      if(wrongs.length){var t=h("table",{"class":"list"});wrongs.forEach(function(q){t.appendChild(h("tr",null,[h("td",{html:(q.clock?"🕒 Uhr":q.s||q.o.join(" / ")).replace(/<[^>]+>/g,"").replace("___","…")}),h("td",{text:q.a})]));});
+        r.appendChild(h("div",{style:"width:100%;text-align:left"},[h("b",{text:"Das schauen wir uns nochmal an:"}),t]));}
+    }else{r.appendChild(h("div",{"class":"big",text:"⭐"}));r.appendChild(h("h2",{text:"Runde geschafft!"}));
+      r.appendChild(h("div",{"class":"tnum",text:(total-wrongs.filter(function(q,k){return wrongs.indexOf(q)===k;}).length)+" von "+total+" gleich beim ersten Mal richtig"}));}
+    app.appendChild(r);
+    app.appendChild(h("button",{"class":"btn-main",text:isTest?"Nochmal testen":"Noch eine Runde",onclick:function(){enPlay(mode);}}));
+    app.appendChild(h("button",{text:"Zur Übersicht",onclick:home}));
+  }
+  show();
+}
+
 
 home();
 })();
