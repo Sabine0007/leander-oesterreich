@@ -165,6 +165,66 @@ table.list td:first-child{font-weight:700}
 .cats button.on{background:var(--red);border-color:var(--red);color:#fff}
 .say{background:none;border:0;padding:2px 6px;font-size:18px}
 .engap{display:inline-block;min-width:3em;border-bottom:3px solid var(--red);color:var(--red);margin:0 2px;text-align:center}
+/* Mathematik */
+.calc{font-family:var(--f-display);font-size:30px;font-weight:600;line-height:1.3}
+.vis{margin-top:6px;width:100%}
+svg.strahl{display:block;width:100%;max-width:560px;height:auto;margin:6px auto}
+svg.strahl .ln{stroke:var(--line);stroke-width:5;stroke-linecap:round}
+svg.strahl .nd{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+svg.strahl .nd.gh{stroke:var(--muted);stroke-dasharray:3 3;stroke-width:1.5}
+svg.strahl .nd.mid{fill:var(--red-soft);stroke:var(--red)}
+svg.strahl .nd.from{fill:var(--sun);stroke:var(--ink)}
+svg.strahl .nd.to{fill:var(--ok-soft);stroke:var(--ok);stroke-width:4}
+svg.strahl .ut{font-family:var(--f-display);font-weight:600;font-size:21px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+svg.strahl .ut.uf{fill:#1D332E}
+svg.strahl .ut.gh{font-size:14px;fill:var(--muted);font-weight:500}
+svg.strahl .stp{font-size:16px;font-weight:700;fill:var(--muted);text-anchor:middle}
+svg.strahl .stp.on{fill:var(--red);font-size:18px}
+svg.strahl .arc{fill:none;stroke:var(--red);stroke-width:3.5}
+svg.strahl .ah{fill:var(--red)}
+svg.strahl .al{font-family:var(--f-display);font-weight:600;font-size:24px;fill:var(--red);text-anchor:middle}
+svg.strahl .dir{font-size:14px;fill:var(--muted)}
+.tafelwrap{overflow-x:auto;margin:8px 0}
+table.tafel{border-collapse:collapse;margin:0 auto;font-variant-numeric:tabular-nums}
+table.tafel th{font-size:13px;padding:3px 2px;border:1px solid var(--line);border-bottom:2px solid var(--ink);font-weight:700;background:var(--bg)}
+table.tafel th.gh{color:var(--muted);font-weight:400;font-size:11px}
+table.tafel th.from{background:var(--sun);color:#1D332E}
+table.tafel th.to{background:var(--ok);color:#fff}
+table.tafel td{min-width:26px;height:40px;text-align:center;font-family:var(--f-display);font-size:21px;font-weight:600;border:1px solid var(--line);position:relative;padding:0 3px}
+table.tafel td.ue{border-right:2px solid var(--muted)}
+table.tafel td.z0{color:var(--muted)}
+table.tafel td.et{background:var(--ok-soft)}
+table.tafel .kz{position:absolute;right:-6px;bottom:-4px;color:var(--red);font-size:32px;line-height:1;z-index:1}
+.inrow{display:flex;gap:10px;align-items:center}
+.inrow .answer{flex:1;min-width:0}
+.unit{font-family:var(--f-display);font-size:24px;font-weight:600;white-space:nowrap}
+.expl{margin-top:8px;font-size:16px}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:3px 0}
+table.sl{border-collapse:collapse;margin:8px auto;font-size:17px}
+table.sl td{padding:5px 8px}
+table.sl td.op{color:var(--red);font-weight:700;font-size:15px;white-space:nowrap}
+table.sl td.ar{color:var(--muted)}
+table.sl tr+tr td{border-top:1px dashed var(--line)}
+svg.rect{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+svg.rect .rf{fill:var(--s3);fill-opacity:.6;stroke:var(--ink);stroke-width:2.5}
+svg.rect .rl{font-family:var(--f-display);font-weight:600;font-size:19px;fill:var(--ink);text-anchor:middle}
+svg.ruler{display:block;width:100%;height:auto;margin:6px 0}
+svg.ruler .rb{fill:var(--sun);fill-opacity:.35;stroke:var(--ink);stroke-width:1.5}
+svg.ruler .rt{stroke:var(--ink);stroke-width:1.2}
+svg.ruler .rn{font-size:16px;font-weight:700;fill:var(--ink);text-anchor:middle}
+svg.ruler .rc{font-size:14px;fill:var(--muted);text-anchor:middle}
+svg.grid10{display:block;width:200px;height:200px;margin:8px auto 4px}
+svg.grid10 .gc{fill:var(--card);stroke:var(--ok);stroke-width:1}
+svg.grid10 .gc.on{fill:var(--sun)}
+svg.grid10 .gb{fill:none;stroke:var(--ink);stroke-width:3}
+.pgrow{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;margin:10px 0}
+.usel{font:inherit;font-size:19px;font-weight:700;padding:12px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.heft{display:flex;flex-direction:column;gap:4px}
+.heft .nr{font-family:var(--f-display);font-weight:600;color:var(--red);font-size:18px}
+.heft .ang{margin:2px 0 8px;font-size:17px}
+.sol{background:var(--ok-soft);border-radius:12px;padding:10px 12px;margin-top:8px}
+.mh2{font-size:22px;margin-top:8px}
 </style>
 </head><body>
 
@@ -243,17 +303,18 @@ var SN=STATES.map(function(s){return s.n;}),CN=STATES.map(function(s){return s.c
 var FACH=null;
 function home(){
   app.textContent="";
-  app.appendChild(h("div",{"class":"top"},[h("div",{"class":"flag"}),h("div",null,[h("h1",{text:"Leanders Lern-Expedition"}),h("div",{"class":"sub",text:"Politische Bildung · Deutsch · Englisch"})])]));
+  app.appendChild(h("div",{"class":"top"},[h("div",{"class":"flag"}),h("div",null,[h("h1",{text:"Leanders Lern-Expedition"}),h("div",{"class":"sub",text:"Mathematik · Politische Bildung · Deutsch · Englisch"})])]));
   if(!FACH){
     app.appendChild(h("div",{"class":"pick-q",text:"Was willst du heute üben?"}));
     var g=h("div",{"class":"picker"});
-    [["pb","🗺️","Politische Bildung","Bundesländer · Hauptstädte · Nachbarländer"],["de","✍️","Deutsch","s, ss oder ß · das oder dass"],["en","🇬🇧","Englisch","Schularbeit 2. Dezember · Grammatik + Wörter"]].forEach(function(f){
+    [["ma","🧮","Mathematik","Schularbeit · Rechnen · Einheiten · Flächen · Verhältnisse"],["pb","🗺️","Politische Bildung","Bundesländer · Hauptstädte · Nachbarländer"],["de","✍️","Deutsch","s, ss oder ß · das oder dass"],["en","🇬🇧","Englisch","Schularbeit 2. Dezember · Grammatik + Wörter"]].forEach(function(f){
       g.appendChild(h("button",{"class":"pick",onclick:function(){FACH=f[0];home();}},[h("span",{"class":"pick-ico",text:f[1]}),h("b",{text:f[2]}),h("span",{"class":"s",text:f[3]})]));});
     app.appendChild(g);window.scrollTo(0,0);return;
   }
-  app.appendChild(h("div",{"class":"row",style:"justify-content:space-between"},[h("button",{"class":"link",style:"font-size:16px",text:"← Fach wechseln",onclick:function(){FACH=null;home();}}),h("b",{text:FACH==="de"?"✍️ Deutsch":FACH==="en"?"🇬🇧 Englisch":"🗺️ Politische Bildung"}),h("span")]));
+  app.appendChild(h("div",{"class":"row",style:"justify-content:space-between"},[h("button",{"class":"link",style:"font-size:16px",text:"← Fach wechseln",onclick:function(){FACH=null;home();}}),h("b",{text:FACH==="ma"?"🧮 Mathematik":FACH==="de"?"✍️ Deutsch":FACH==="en"?"🇬🇧 Englisch":"🗺️ Politische Bildung"}),h("span")]));
   if(FACH==="de"){deHome();window.scrollTo(0,0);return;}
   if(FACH==="en"){enHome();window.scrollTo(0,0);return;}
+  if(FACH==="ma"){maHome();window.scrollTo(0,0);return;}
   var mb=h("div",{"class":"card mapbox"});var ref=makeMap({labels:true,nbLabels:true,caps:true});mb.appendChild(ref.svg);app.appendChild(mb);
   var a=count(S.st,SN),b=count(S.cap,SN),c=count(S.nb,NN),d=count(S.w,SN);
   var total=a+b+c+d,max=9+9+8+9;
@@ -898,6 +959,390 @@ function enPlay(mode){
     app.appendChild(h("button",{"class":"btn-main",text:isTest?"Nochmal testen":"Noch eine Runde",onclick:function(){enPlay(mode);}}));
     app.appendChild(h("button",{text:"Zur Übersicht",onclick:home}));
   }
+  show();
+}
+
+/* ===================== MATHEMATIK ===================== */
+S.ma=S.ma||{};
+var MA_GOAL=20;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function one(a){return a[Math.floor(Math.random()*a.length)];}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function nstr(x){var r=Math.round(x*1e6)/1e6,s=Math.abs(r).toFixed(6).replace(/0+$/,"").replace(/\.$/,"");return (r<0?"-":"")+s.replace(".",",");}
+function D(s){if(typeof s==="number")s=nstr(s);s=String(s);var neg=s.charAt(0)==="-";if(neg)s=s.slice(1);var p=s.split(","),i=p[0];if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g," ");return (neg?"−":"")+i+(p.length>1?","+p[1]:"");}
+function cents(c){return (Math.round(c)/100).toFixed(2).replace(".",",");}
+function EUR(c){return "€ "+D(cents(c));}
+function parseN(v){v=String(v).replace(/−/g,"-").replace(/ /g," ");var m=v.match(/-?\d[\d .,]*/);if(!m)return NaN;var s=m[0].replace(/\s/g,"").replace(/[.,]+$/,"");
+  if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return Number(s);}
+function eqN(a,b){return !isNaN(a)&&Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));}
+/* Komma um k Stellen verschieben (k>0 nach rechts) – exakt, ohne Rundungsfehler */
+function shift(s,k){s=String(s);var neg=s.charAt(0)==="-";if(neg)s=s.slice(1);var p=s.split(","),i=p[0],f=p[1]||"",d=i+f,pos=i.length+k;
+  if(pos<0){d=new Array(-pos+1).join("0")+d;pos=0;}if(pos>d.length)d=d+new Array(pos-d.length+1).join("0");
+  var a=d.slice(0,pos).replace(/^0+(?=\d)/,"")||"0",b=d.slice(pos).replace(/0+$/,"");return (neg?"-":"")+a+(b?","+b:"");}
+function pow10(k){return "1"+new Array(k+1).join("0");}
+function big(x){return '<span class="calc">'+x+'</span>';}
+function txt(x){return '<span class="sentence">'+x+'</span>';}
+function steps(a){return '<ol class="steps">'+a.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";}
+var GAP='<span class="engap">?</span>';
+
+/* ----- Einheiten ----- */
+var UL=["km","hm","dam","m","dm","cm","mm"],UA=["km²","ha","a","m²","dm²","cm²","mm²"],GHOST={hm:1,dam:1},LMAIN=["km","m","dm","cm","mm"];
+function ulist(k){return k==="A"?UA:UL;}
+function per(k){return k==="A"?2:1;}
+function udiff(k,from,to){var L=ulist(k);return (L.indexOf(to)-L.indexOf(from))*per(k);}
+var SVID=0;
+/* Einheiten-Strahl: groß links, klein rechts; Bogen-Pfeil zeigt den Weg */
+function strahl(kind,from,to,arc){var L=ulist(kind),p=per(kind),id="mk"+(++SVID),Y=110,X=function(i){return 40+i*80;};
+  var fi=from?L.indexOf(from):-1,ti=to?L.indexOf(to):-1,lo=Math.min(fi,ti),hi=Math.max(fi,ti),both=fi>=0&&ti>=0&&fi!==ti;
+  var s='<svg class="strahl" viewBox="0 0 560 200" role="img" aria-label="Einheiten-Strahl"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>';
+  s+='<line class="ln" x1="'+X(0)+'" y1="'+Y+'" x2="'+X(L.length-1)+'" y2="'+Y+'"/>';
+  for(var i=0;i<L.length-1;i++){var on=both&&i>=lo&&i<hi;s+='<text class="stp'+(on?" on":"")+'" x="'+(X(i)+40)+'" y="'+(Y+50)+'">'+(on&&ti<fi?":":"·")+(p===2?"100":"10")+'</text>';}
+  L.forEach(function(u,i){var g=!!GHOST[u],c="nd"+(g?" gh":"")+(i===fi?" from":"")+(i===ti?" to":"")+(both&&i>lo&&i<hi?" mid":"");
+    s+='<circle class="'+c+'" cx="'+X(i)+'" cy="'+Y+'" r="'+(g?13:29)+'"/>';
+    s+='<text class="ut'+(g?" gh":"")+(i===fi?" uf":"")+'" x="'+X(i)+'" y="'+(g?Y+30:Y)+'">'+u+'</text>';});
+  if(both&&arc){var x1=X(fi),x2=X(ti),n=Math.abs(ti-fi),cy=Y-60-Math.min(40,n*12),peak=.5*(Y-34)+.5*cy;
+    s+='<path class="arc" d="M'+x1+' '+(Y-34)+' Q'+((x1+x2)/2)+' '+cy+' '+(x2+(x2>x1?-5:5))+' '+(Y-36)+'" marker-end="url(#'+id+')"/>';
+    s+='<text class="al" x="'+((x1+x2)/2)+'" y="'+(peak-8)+'">'+(ti>fi?"· ":": ")+D(pow10(n*p))+'</text>';}
+  s+='<text class="dir" x="12" y="194">← größere Einheit: durch</text><text class="dir" x="548" y="194" text-anchor="end">kleinere Einheit: mal →</text></svg>';
+  return s;}
+/* Stellenwert-Tafel: Zahl eintragen, Komma steht hinter der Ziel-Einheit */
+function tafel(kind,s,from,to){var L=ulist(kind),p=per(kind),N=L.length*p,cells=[],c,k;to=to||from;
+  for(c=0;c<N;c++)cells.push({d:"",z:0});
+  var pr=String(s).split(","),ip=pr[0].replace(/^0+(?=\d)/,""),fp=pr[1]||"";
+  var eu=(L.indexOf(from)+1)*p-1,et=(L.indexOf(to)+1)*p-1;
+  if(eu-(ip.length-1)<0||eu+fp.length>=N)return "";
+  for(k=0;k<ip.length;k++)cells[eu-(ip.length-1-k)].d=ip[k];
+  for(k=0;k<fp.length;k++)cells[eu+1+k].d=fp[k];
+  var f=[];cells.forEach(function(x,i){if(x.d!=="")f.push(i);});
+  var a=Math.min(f[0],et),b=Math.max(f[f.length-1],et);
+  for(k=a;k<=b;k++)if(cells[k].d===""){cells[k].d="0";cells[k].z=1;}
+  for(k=0;k<et&&(cells[k].d===""||cells[k].d==="0");k++){cells[k].d="";cells[k].z=0;}
+  var hf=cells.slice(et+1).some(function(x){return x.d!==""&&x.d!=="0";});
+  for(k=N-1;k>et&&(cells[k].d===""||cells[k].d==="0");k--)if(cells[k].d==="0")cells[k].z=1;
+  var th="<tr>"+L.map(function(u){return '<th colspan="'+p+'" class="'+(GHOST[u]?"gh":"")+(u===to?" to":"")+(u===from&&from!==to?" from":"")+'">'+u+"</th>";}).join("")+"</tr>";
+  var td="<tr>"+cells.map(function(x,i){return '<td class="'+((i+1)%p===0?"ue":"")+(x.z?" z0":"")+(i===et?" et":"")+'">'+x.d+(i===et&&hf?'<span class="kz">,</span>':"")+"</td>";}).join("")+"</tr>";
+  return '<div class="tafelwrap"><table class="tafel">'+th+td+'</table><div class="small muted" style="text-align:center;margin-top:4px">Stellenwert-Tafel: Das Komma kommt hinter die <b>grüne</b> Ziel-Einheit.</div></div>';}
+function ruler(){var s='<svg class="ruler" viewBox="0 0 540 84" role="img" aria-label="Lineal 10 cm"><rect class="rb" x="8" y="6" width="524" height="54" rx="6"/>';
+  for(var i=0;i<=100;i++){var x=20+i*5,l=i%10===0?26:i%5===0?18:10;s+='<line class="rt" x1="'+x+'" y1="6" x2="'+x+'" y2="'+(6+l)+'"/>';if(i%10===0)s+='<text class="rn" x="'+x+'" y="52">'+(i/10)+'</text>';}
+  return s+'<text class="rc" x="270" y="80">10 cm = 1 dm · jeder kleine Strich = 1 mm</text></svg>';}
+function grid10(){var s='<svg class="grid10" viewBox="0 0 210 210" role="img" aria-label="1 dm² sind 100 cm²">';
+  for(var r=0;r<10;r++)for(var c=0;c<10;c++)s+='<rect class="gc'+(r===0&&c===0?" on":"")+'" x="'+(5+c*20)+'" y="'+(5+r*20)+'" width="20" height="20"/>';
+  return s+'<rect class="gb" x="5" y="5" width="200" height="200"/></svg><div class="small muted" style="text-align:center">1 dm² = 10 Reihen · 10 Kästchen = <b>100 cm²</b> (gelb = 1 cm²)</div>';}
+function rectSVG(a,b,la,lb){var mw=240,mh=130,w,hh;if(a/b>mw/mh){w=mw;hh=mw*b/a;}else{hh=mh;w=mh*a/b;}w=Math.max(w,50);hh=Math.max(hh,36);
+  var x0=Math.round((300-w)/2)+10,y0=14,H=Math.round(y0+hh+40);
+  return '<svg class="rect" viewBox="0 0 400 '+H+'" role="img" aria-label="Skizze"><rect class="rf" x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+hh+'" rx="3"/>'+
+   '<text class="rl" x="'+(x0+w/2)+'" y="'+(y0+hh+28)+'">'+la+'</text>'+(lb?'<text class="rl" x="'+(x0+w+10)+'" y="'+(y0+hh/2+7)+'" text-anchor="start">'+lb+'</text>':"")+'</svg>';}
+/* Schlussrechnung als Tabelle: [op links, links, rechts, op rechts] */
+function sl(rows){return '<table class="sl">'+rows.map(function(r){return '<tr><td class="op">'+(r[0]||"")+'</td><td>'+r[1]+'</td><td class="ar">→</td><td>'+r[2]+'</td><td class="op">'+(r[3]||"")+'</td></tr>';}).join("")+'</table>';}
+
+/* ----- Aufgaben: Grundrechnungsarten ----- */
+function gVorrang(){var t=rnd(0,4),a,b,c,d,ex,res,st,q,x;
+  if(t===0){a=rnd(5,40);b=rnd(2,9);c=rnd(2,9);ex=a+" + "+b+" · "+c;res=a+b*c;st=["Punkt vor Strich: "+b+" · "+c+" = "+(b*c),a+" + "+(b*c)+" = <b>"+res+"</b>"];}
+  if(t===1){a=rnd(2,9);b=rnd(3,20);c=rnd(2,15);ex=a+" · ("+b+" + "+c+")";res=a*(b+c);st=["Klammer zuerst: "+b+" + "+c+" = "+(b+c),a+" · "+(b+c)+" = <b>"+res+"</b>"];}
+  if(t===2){c=rnd(2,9);b=c*rnd(2,9);a=rnd(b/c+5,80);ex=a+" − "+b+" : "+c;res=a-b/c;st=["Punkt vor Strich: "+b+" : "+c+" = "+(b/c),a+" − "+(b/c)+" = <b>"+res+"</b>"];}
+  if(t===3){c=rnd(2,9);q=rnd(2,12);a=rnd(1,q*c-1);b=q*c-a;ex="("+a+" + "+b+") : "+c;res=q;st=["Klammer zuerst: "+a+" + "+b+" = "+(a+b),(a+b)+" : "+c+" = <b>"+q+"</b>"];}
+  if(t===4){a=rnd(2,9);b=rnd(2,9);c=rnd(2,9);d=rnd(2,9);if(a*b<c*d){x=a;a=c;c=x;x=b;b=d;d=x;}ex=a+" · "+b+" − "+c+" · "+d;res=a*b-c*d;st=["Punkt vor Strich: "+a+" · "+b+" = "+(a*b)+" und "+c+" · "+d+" = "+(c*d),(a*b)+" − "+(c*d)+" = <b>"+res+"</b>"];}
+  return {g:gVorrang,t:"Rechne – achte auf die Rechenregeln!",s:big(ex+" = "+GAP),a:String(res),y:steps(st)};}
+function gDezAdd(){var A=rnd(15,950)*one([1,10]),B=rnd(15,950)*one([1,10]),plus=Math.random()<.55,x;if(!plus&&B>A){x=A;A=B;B=x;}
+  var r=plus?A+B:A-B,a=nstr(A/100),b=nstr(B/100),res=nstr(r/100);
+  return {g:gDezAdd,t:"Rechne mit Kommazahlen",s:big(D(a)+(plus?" + ":" − ")+D(b)+" = "+GAP),a:res,
+    y:steps(["Komma unter Komma schreiben, leere Stellen mit 0 auffüllen.",D(a)+(plus?" + ":" − ")+D(b)+" = <b>"+D(res)+"</b>"])};}
+function gDezMul(){var t=rnd(0,3),A,B,Q,ex,res,st;
+  if(t===0){A=rnd(12,95);B=rnd(2,9);ex=D(nstr(A/10))+" · "+B;res=nstr(A*B/10);st=["Rechne ohne Komma: "+A+" · "+B+" = "+(A*B),"1 Stelle nach dem Komma → <b>"+D(res)+"</b>"];}
+  if(t===1){A=rnd(2,9);B=rnd(2,9);ex=D(nstr(A/10))+" · "+D(nstr(B/10));res=nstr(A*B/100);st=["Rechne ohne Komma: "+A+" · "+B+" = "+(A*B),"Zusammen 2 Stellen nach dem Komma → <b>"+D(res)+"</b>"];}
+  if(t===2){B=rnd(2,9);Q=rnd(12,99);A=Q*B;ex=D(nstr(A/10))+" : "+B;res=nstr(Q/10);st=["Teile wie gewohnt: "+A+" : "+B+" = "+Q,"Das Komma bleibt an seiner Stelle → <b>"+D(res)+"</b>"];}
+  if(t===3){B=rnd(2,9);Q=rnd(3,15);A=Q*B;ex=D(nstr(A/10))+" : "+D(nstr(B/10));res=String(Q);st=["Durch eine Kommazahl teilen: beide Zahlen · 10",A+" : "+B+" = <b>"+Q+"</b>"];}
+  return {g:gDezMul,t:"Mal und durch mit Kommazahlen",s:big(ex+" = "+GAP),a:res,y:steps(st)};}
+function gZehner(){var dp=rnd(1,3),s=nstr(rnd(11,9999)/Math.pow(10,dp)),k=rnd(1,3),mul=Math.random()<.5,res=shift(s,mul?k:-k),ex=D(s)+(mul?" · ":" : ")+D(pow10(k));
+  return {g:gZehner,t:"Mal oder durch 10, 100, 1000",s:big(ex+" = "+GAP),a:res,
+    y:steps([(mul?"Mal ":"Durch ")+D(pow10(k))+" → Komma "+k+(k===1?" Stelle":" Stellen")+" nach "+(mul?"rechts":"links")+" (wenn nötig mit 0 auffüllen)",ex+" = <b>"+D(res)+"</b>"])};}
+var BEGR=[["Addition","+","Summe","die Summe"],["Subtraktion","−","Differenz","die Differenz"],["Multiplikation","·","Produkt","das Produkt"],["Division",":","Quotient","den Quotienten"]];
+function gBegriff(){var b=one(BEGR),yy=steps(BEGR.map(function(x){return x[0]+" ( "+x[1]+" ) → das Ergebnis heißt <b>"+x[2]+"</b>";})),x,y2,r;
+  if(Math.random()<.45)return {g:gBegriff,t:"Fachbegriffe",s:txt("Das Ergebnis einer <b>"+b[0]+"</b> heißt …"),o:shuffle(BEGR.map(function(x){return x[2];})),a:b[2],y:yy};
+  if(b[2]==="Summe"){x=rnd(120,880);y2=rnd(45,560);r=x+y2;}
+  if(b[2]==="Differenz"){x=rnd(300,990);y2=rnd(45,x-50);r=x-y2;}
+  if(b[2]==="Produkt"){x=rnd(12,45);y2=rnd(3,9);r=x*y2;}
+  if(b[2]==="Quotient"){y2=rnd(3,9);r=rnd(12,60);x=r*y2;}
+  return {g:gBegriff,t:"Fachbegriffe",s:txt("Berechne <b>"+b[3]+"</b> von "+x+" und "+y2+"."),a:String(r),y:steps([b[2]+" = "+b[0]+" ( "+b[1]+" )",x+" "+b[1]+" "+y2+" = <b>"+r+"</b>"])};}
+function gText(){var t=rnd(0,3),s,a,y,n,p,d,tot,pay,N,q,e,w,hh,dd,m,rate,an;
+  if(t===0){n=rnd(2,4);p=one([180,220,240,260,310]);d=one([150,190,220,290]);tot=n*p+d;pay=tot<1000?1000:2000;
+    s="Leander kauft "+n+" Wurstsemmeln zu je "+EUR(p)+" und ein Getränk um "+EUR(d)+". Er zahlt mit "+EUR(pay)+". Wie viel Geld bekommt er zurück?";
+    a=cents(pay-tot);y=[n+" · "+EUR(p)+" = "+EUR(n*p),EUR(n*p)+" + "+EUR(d)+" = "+EUR(tot),EUR(pay)+" − "+EUR(tot)+" = <b>"+EUR(pay-tot)+"</b>"];}
+  if(t===1){N=one([18,20,22,24,25]);q=rnd(9,16);e=one([450,500,650,800]);
+    s="Eine Klasse mit "+N+" Jugendlichen fährt zur Berufsmesse. Der Bus kostet "+EUR(N*q*100)+", der Eintritt "+EUR(e)+" pro Person. Wie viel zahlt jede Person insgesamt?";
+    a=cents(q*100+e);y=["Bus teilen: "+EUR(N*q*100)+" : "+N+" = "+EUR(q*100),EUR(q*100)+" + "+EUR(e)+" = <b>"+EUR(q*100+e)+"</b>"];}
+  if(t===2){w=one([920,980,1050,1120]);hh=rnd(4,8);dd=rnd(3,5);tot=w*hh*dd;
+    s="Ferienjob: Leander verdient "+EUR(w)+" pro Stunde. Er arbeitet "+dd+" Tage lang je "+hh+" Stunden. Wie viel verdient er insgesamt?";
+    a=cents(tot);y=[dd+" · "+hh+" = "+(dd*hh)+" Stunden",(dd*hh)+" · "+EUR(w)+" = <b>"+EUR(tot)+"</b>"];}
+  if(t===3){m=one([3,4,5,6]);rate=rnd(20,60);an=one([50,80,100,120]);tot=an+m*rate;
+    s="Ein Handy kostet "+EUR(tot*100)+". Leander zahlt "+EUR(an*100)+" an und den Rest in "+m+" gleichen Raten. Wie hoch ist eine Rate?";
+    a=cents(rate*100);y=["Rest: "+EUR(tot*100)+" − "+EUR(an*100)+" = "+EUR(m*rate*100),EUR(m*rate*100)+" : "+m+" = <b>"+EUR(rate*100)+"</b>"];}
+  return {g:gText,t:"Textaufgabe",s:txt(s),a:a,pre:"€",y:steps(y)};}
+
+/* ----- Aufgaben: Einheiten ----- */
+function gConv(kind){var G=function(){var L=kind==="A"?UA:LMAIN,P=per(kind),from,to,k,s,res,tries=0,dp;
+  do{from=one(L);to=one(L);k=udiff(kind,from,to);
+    if(k>0){dp=rnd(0,Math.min(2,k));s=nstr(rnd(1,dp?999:99)/Math.pow(10,dp));}
+    else s=one([String(rnd(5,9999)),String(rnd(2,99)*one([10,100])),nstr(rnd(11,999)/10)]);
+    res=shift(s,k);tries++;}
+  while(tries<80&&(from===to||Math.abs(k)>(kind==="A"?4:3)||!tafel(kind,s,from,to)||res.replace(",","").replace(/^0+/,"").length>7||(res.split(",")[1]||"").length>3));
+  var n=Math.abs(k)/P,dir=k>0,st=[n+(n===1?" Schritt":" Schritte")+" nach "+(dir?"rechts (kleinere Einheit) → <b>mal "+D(pow10(Math.abs(k)))+"</b>":"links (größere Einheit) → <b>durch "+D(pow10(Math.abs(k)))+"</b>")];
+  if(kind==="L"&&(from==="km"||to==="km"))st.push("Zwischen km und m liegen hm und dam – die zählen mit! km ↔ m = 3 Stellen.");
+  st.push("Komma "+Math.abs(k)+(Math.abs(k)===1?" Stelle":" Stellen")+" nach "+(dir?"rechts":"links")+" schieben (wenn nötig mit 0 auffüllen)");
+  st.push(D(s)+" "+from+" = <b>"+D(res)+" "+to+"</b>");
+  return {g:G,t:"Wandle um",s:big(D(s)+" "+from+" = "+GAP+" "+to),a:res,u:to,vis:strahl(kind,from,to,false),y:steps(st),fbv:strahl(kind,from,to,true)+tafel(kind,s,from,to)};};return G;}
+var MIXL=[["m","cm"],["m","dm"],["km","m"],["dm","cm"],["cm","mm"],["m","mm"]],MIXA=[["m²","dm²"],["dm²","cm²"],["ha","a"],["a","m²"],["cm²","mm²"]];
+function gMixed(kind){var G=function(){var pr=one(kind==="A"?MIXA:MIXL),k=udiff(kind,pr[0],pr[1]),f=Math.pow(10,k),a=rnd(1,9),b=rnd(1,f-1);
+  if(f>=100&&Math.random()<.5)b=rnd(1,9);
+  var res=a*f+b,st=[a+" "+pr[0]+" = "+D(a*f)+" "+pr[1]+" &nbsp;(· "+D(f)+")",D(a*f)+" + "+b+" = <b>"+D(res)+" "+pr[1]+"</b>"];
+  if(f>=100&&b<f/10)st.push("Achtung Falle: Die Null nicht vergessen! "+a+" "+pr[0]+" "+b+" "+pr[1]+" = "+D(res)+" – nicht "+a+""+b+".");
+  return {g:G,t:"Schreib mit einer Einheit",s:big(a+" "+pr[0]+" "+b+" "+pr[1]+" = "+GAP+" "+pr[1]),a:String(res),u:pr[1],vis:strahl(kind,pr[0],pr[1],false),y:steps(st),fbv:strahl(kind,pr[0],pr[1],true)};};return G;}
+var CMPL=[["m","cm"],["m","mm"],["km","m"],["dm","cm"],["cm","mm"],["dm","mm"]],CMPA=[["m²","dm²"],["dm²","cm²"],["ha","a"],["a","m²"],["m²","cm²"]];
+function gCmp(kind){var G=function(){var pr=one(kind==="A"?CMPA:CMPL),k=udiff(kind,pr[0],pr[1]),F=Math.pow(10,k),N=rnd(F+1,F*9),m=Math.max(2,Math.round(N/8)),d=one([0,0,rnd(1,m),-rnd(1,m)]);
+  var v1=shift(String(N+d),-k),q1=D(v1)+" "+pr[0],q2=D(String(N))+" "+pr[1],ans=d>0?q1:d<0?q2:"Beide gleich";
+  return {g:G,t:"Was ist mehr?",s:txt("<b>"+q1+"</b> &nbsp;oder&nbsp; <b>"+q2+"</b> ?"),o:shuffle([q1,q2]).concat(["Beide gleich"]),a:ans,
+    y:steps(["Zuerst gleiche Einheit machen: "+q1+" = "+D(String(N+d))+" "+pr[1],D(String(N+d))+" "+pr[1]+(d>0?" &gt; ":d<0?" &lt; ":" = ")+q2]),fbv:strahl(kind,pr[0],pr[1],true)+tafel(kind,v1,pr[0],pr[1])};};return G;}
+
+/* ----- Aufgaben: Quadrat & Rechteck ----- */
+function gRect(){var t=rnd(0,11),u=one(["cm","m"]),a,b,s,ans,uu=u,y,vis,A,U,A10,B10,pc;
+  function L(x){return D(x)+" "+u;}
+  if(t===0){a=rnd(4,25);b=rnd(2,a-1);ans=2*(a+b);s="Rechteck: a = "+L(a)+", b = "+L(b)+". Berechne den <b>Umfang</b>.";y=["u = 2 · (a + b)","u = 2 · ("+a+" + "+b+") = 2 · "+(a+b)+" = <b>"+ans+" "+u+"</b>"];vis=rectSVG(a,b,"a = "+L(a),"b = "+L(b));}
+  if(t===1){a=rnd(4,20);b=rnd(2,a-1);ans=a*b;uu=u+"²";s="Rechteck: a = "+L(a)+", b = "+L(b)+". Berechne die <b>Fläche</b>.";y=["A = a · b","A = "+a+" · "+b+" = <b>"+ans+" "+u+"²</b>"];vis=rectSVG(a,b,"a = "+L(a),"b = "+L(b));}
+  if(t===2){a=rnd(3,30);ans=4*a;s="Quadrat: a = "+L(a)+". Berechne den <b>Umfang</b>.";y=["u = 4 · a","u = 4 · "+a+" = <b>"+ans+" "+u+"</b>"];vis=rectSVG(1,1,"a = "+L(a),"a = "+L(a));}
+  if(t===3){a=rnd(2,15);ans=a*a;uu=u+"²";s="Quadrat: a = "+L(a)+". Berechne die <b>Fläche</b>.";y=["A = a · a","A = "+a+" · "+a+" = <b>"+ans+" "+u+"²</b>"];vis=rectSVG(1,1,"a = "+L(a),"a = "+L(a));}
+  if(t===4){a=rnd(4,15);b=rnd(2,12);A=a*b;ans=b;s="Ein Rechteck hat die Fläche A = "+A+" "+u+"² und die Seite a = "+L(a)+". Wie lang ist b?";y=["b = A : a",A+" : "+a+" = <b>"+b+" "+u+"</b>","Probe: "+a+" · "+b+" = "+A+" ✓"];vis=rectSVG(a,b,"a = "+L(a),"b = ?");}
+  if(t===5){a=rnd(5,20);b=rnd(2,a-1);U=2*(a+b);ans=b;s="Ein Rechteck hat den Umfang u = "+L(U)+" und die Seite a = "+L(a)+". Wie lang ist b?";y=["u : 2 = a + b → "+U+" : 2 = "+(a+b),"b = "+(a+b)+" − "+a+" = <b>"+b+" "+u+"</b>"];vis=rectSVG(a,b,"a = "+L(a),"b = ?");}
+  if(t===6){a=rnd(3,25);U=4*a;ans=a;s="Ein Quadrat hat den Umfang u = "+L(U)+". Wie lang ist eine Seite?";y=["a = u : 4",U+" : 4 = <b>"+a+" "+u+"</b>"];vis=rectSVG(1,1,"a = ?","");}
+  if(t===7){a=rnd(2,12);A=a*a;ans=a;s="Ein Quadrat hat die Fläche A = "+A+" "+u+"². Wie lang ist eine Seite?";y=["Welche Zahl mal sich selbst ergibt "+A+"?",a+" · "+a+" = "+A+" → a = <b>"+a+" "+u+"</b>"];vis=rectSVG(1,1,"a = ?","");}
+  if(t===8){u="m";A10=rnd(21,95);B10=rnd(11,A10-1);a=nstr(A10/10);b=nstr(B10/10);vis=rectSVG(A10,B10,"a = "+L(a),"b = "+L(b));
+    if(Math.random()<.5){ans=nstr(2*(A10+B10)/10);uu="m";s="Rechteck: a = "+L(a)+", b = "+L(b)+". Berechne den <b>Umfang</b>.";y=["u = 2 · (a + b)","u = 2 · ("+D(a)+" + "+D(b)+") = 2 · "+D(nstr((A10+B10)/10))+" = <b>"+D(ans)+" m</b>"];}
+    else{ans=nstr(A10*B10/100);uu="m²";s="Rechteck: a = "+L(a)+", b = "+L(b)+". Berechne die <b>Fläche</b>.";y=["A = a · b","Ohne Komma: "+A10+" · "+B10+" = "+(A10*B10)+" → 2 Stellen nach dem Komma","A = <b>"+D(ans)+" m²</b>"];}}
+  if(t===9){A10=rnd(11,35);B10=rnd(2,9);a=nstr(A10/10);ans=A10*B10;uu="dm²";s="Rechteck: a = "+D(a)+" m, b = "+(B10*10)+" cm. Berechne die Fläche in <b>dm²</b>.";
+    y=["Zuerst alles in dm: "+D(a)+" m = "+A10+" dm, "+(B10*10)+" cm = "+B10+" dm","A = "+A10+" · "+B10+" = <b>"+ans+" dm²</b>"];vis=rectSVG(A10,B10,"a = "+D(a)+" m","b = "+(B10*10)+" cm");}
+  if(t===10){A10=one([30,35,40,45,50]);B10=one([25,30,32,36,40]);if(B10>A10)B10=25;pc=one([15,18,22,24]);a=nstr(A10/10);b=nstr(B10/10);var fl=A10*B10/100;
+    s="Ein Zimmer ist "+D(a)+" m lang und "+D(b)+" m breit. Laminat kostet "+EUR(pc*100)+" pro m². Wie viel kostet das Laminat für das ganze Zimmer?";
+    ans=cents(Math.round(fl*pc*100));uu="";y=["Fläche: A = "+D(a)+" · "+D(b)+" = "+D(nstr(fl))+" m²","Kosten: "+D(nstr(fl))+" · "+EUR(pc*100)+" = <b>"+EUR(Math.round(fl*pc*100))+"</b>"];vis=rectSVG(A10,B10,"a = "+D(a)+" m","b = "+D(b)+" m");
+    return {g:gRect,t:"Textaufgabe",s:txt(s),a:ans,pre:"€",vis:vis,y:steps(y)};}
+  if(t===11){a=rnd(12,30);b=rnd(8,a-2);pc=one([12,15,18,25]);U=2*(a+b);
+    s="Ein Garten ist "+a+" m lang und "+b+" m breit. Er bekommt rundherum einen Zaun, nur das 3 m breite Tor braucht keinen. Ein Meter Zaun kostet "+EUR(pc*100)+". Wie viel kostet der Zaun?";
+    y=["Umfang: u = 2 · ("+a+" + "+b+") = "+U+" m","Ohne Tor: "+U+" − 3 = "+(U-3)+" m",(U-3)+" · "+EUR(pc*100)+" = <b>"+EUR((U-3)*pc*100)+"</b>"];vis=rectSVG(a,b,"a = "+a+" m","b = "+b+" m");
+    return {g:gRect,t:"Textaufgabe",s:txt(s),a:cents((U-3)*pc*100),pre:"€",vis:vis,y:steps(y)};}
+  return {g:gRect,t:t<8&&t>3?"Rückwärts rechnen":"Quadrat & Rechteck",s:txt(s),a:typeof ans==="number"?String(ans):ans,u:uu,vis:vis,y:steps(y)};}
+
+/* ----- Aufgaben: Verhältnisse ----- */
+var VDIR=[
+ {q:"{x} kg Äpfel kosten {y}. Wie viel kosten {x2} kg?",A:"kg",A1:"1 kg",money:1,p:[120,150,180,240,260,90]},
+ {q:"In {x} Stunden verdient Leander {y}. Wie viel verdient er in {x2} Stunden?",A:"Stunden",A1:"1 Stunde",money:1,p:[950,1050,1100,1200]},
+ {q:"Für {x} Personen braucht man {y} Mehl. Wie viel Mehl braucht man für {x2} Personen?",A:"Personen",A1:"1 Person",unit:"g",p:[50,60,75,80,125]},
+ {q:"{x} Hefte kosten {y}. Wie viel kosten {x2} Hefte?",A:"Hefte",A1:"1 Heft",money:1,p:[85,120,135,250]},
+ {q:"Ein Drucker druckt in {x} Minuten {y}. Wie viele Seiten druckt er in {x2} Minuten?",A:"Minuten",A1:"1 Minute",unit:"Seiten",p:[12,15,18,20]}];
+var VIND=[
+ {q:"{x} Arbeiter brauchen für eine Baustelle {y}. Wie lange brauchen {x2} Arbeiter?",A:"Arbeiter",A1:"1 Arbeiter",unit:"Tage",xs:[2,3,4,5,6,8]},
+ {q:"Das Futter reicht für {x} Hasen {y}. Wie lange reicht es für {x2} Hasen?",A:"Hasen",A1:"1 Hase",unit:"Tage",xs:[2,3,4,5,6,8,10,12]},
+ {q:"Bei {x} km/h dauert eine Fahrt {y}. Wie lange dauert sie bei {x2} km/h?",A:"km/h",A1:"1 km/h",unit:"Stunden",xs:[40,60,80,120]},
+ {q:"{x} Pumpen leeren ein Becken in {y}. Wie lange brauchen {x2} Pumpen?",A:"Pumpen",A1:"1 Pumpe",unit:"Stunden",xs:[2,3,4,5,6]},
+ {q:"{x} Freunde kaufen gemeinsam ein Geschenk. Jeder zahlt {y}. Wie viel zahlt jeder, wenn {x2} Freunde mitmachen?",A:"Freunde",A1:"1 Freund",money:1,xs:[2,3,4,5,6,8]}];
+function vval(T,v){return T.money?EUR(v):D(v)+" "+T.unit;}
+function vq(T,x,y,x2){return T.q.replace("{x}",x).replace("{y}",vval(T,y)).replace("{x2}",x2);}
+function gVhDir(){var T=one(VDIR),x=rnd(2,6),x2,p=one(T.p);do{x2=rnd(2,12);}while(x2===x);
+  return {g:gVhDir,t:"Schlussrechnung",s:txt(vq(T,x,x*p,x2)),a:T.money?cents(x2*p):String(x2*p),pre:T.money?"€":"",u:T.money?"":T.unit,
+    y:'<div>📈 <b>Direkt:</b> mehr '+T.A+' → mehr. Erst durch, dann mal – links und rechts gleich.</div>'+sl([["",x+" "+T.A,vval(T,x*p),""],[": "+x,T.A1,vval(T,p),": "+x],["· "+x2,x2+" "+T.A,"<b>"+vval(T,x2*p)+"</b>","· "+x2]])};}
+function gVhInd(){var T=one(VIND),x,x2,l,P,k,tr=0;
+  do{x=one(T.xs);do{x2=one(T.xs);}while(x2===x);l=x*x2/gcd(x,x2);k=rnd(1,Math.max(1,Math.floor(60/l)));P=l*k;tr++;}
+  while(tr<40&&(P/x<2||P/x2<2));
+  var y=T.money?P/x*100:P/x,r=T.money?P/x2*100:P/x2,one1=T.money?P*100:P;
+  return {g:gVhInd,t:"Schlussrechnung",s:txt(vq(T,x,y,x2)),a:T.money?cents(r):String(r),pre:T.money?"€":"",u:T.money?"":T.unit,
+    y:'<div>📉 <b>Indirekt:</b> mehr '+T.A+' → weniger. Links durch, rechts mal – genau umgekehrt!</div>'+sl([["",x+" "+T.A,vval(T,y),""],[": "+x,T.A1,vval(T,one1),"· "+x],["· "+x2,x2+" "+T.A,"<b>"+vval(T,r)+"</b>",": "+x2]])};}
+var VERK=[["die Anzahl der Wurstsemmeln","der Preis","d"],["die Arbeitszeit","der Lohn","d"],["die getankten Liter","der Preis an der Tankstelle","d"],["die Anzahl der Gäste","die Menge der Zutaten","d"],["das Gewicht der Äpfel","der Preis","d"],["die Fahrzeit (gleiches Tempo)","die gefahrenen Kilometer","d"],
+ ["die Anzahl der Arbeiter","die Dauer der Arbeit","i"],["die Geschwindigkeit","die Fahrzeit","i"],["die Anzahl der Personen","die Pizzastücke pro Person","i"],["die Anzahl der Pumpen","die Zeit zum Leerpumpen","i"],["die Anzahl der Tiere","die Tage, die das Futter reicht","i"],["die Anzahl der Freunde","der Betrag pro Person (gleiches Geschenk)","i"]];
+var VO=["direkt – je mehr, desto mehr","indirekt – je mehr, desto weniger"];
+function cap1(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function gVhErk(){var v=one(VERK),d=v[2]==="d";
+  return {g:gVhErk,t:"Direkt oder indirekt?",s:txt("<b>"+cap1(v[0])+"</b> → <b>"+v[1]+"</b>"),o:VO.slice(),a:VO[d?0:1],
+    y:"<div>Frag dich: Wenn sich "+v[0]+" <b>verdoppelt</b>, dann wird "+v[1]+" "+(d?"<b>doppelt so groß</b>":"<b>nur halb so groß</b>")+". Darum <b>"+(d?"direkt":"indirekt")+"</b>.</div>"};}
+
+/* ----- Stationen ----- */
+var MA=[
+ {id:"gr",ico:"➗",t:"Grundrechnungsarten",sub:"Rechenregeln · Kommazahlen · Fachbegriffe",gens:[gVorrang,gVorrang,gDezAdd,gDezMul,gZehner,gBegriff,gText],learn:function(){return [
+  '<h3>➕ ➖ ✖️ ➗ Die 4 Grundrechnungsarten</h3><table class="list"><tr><td>Addition</td><td>12 + 5 = 17</td><td>Summe</td></tr><tr><td>Subtraktion</td><td>12 − 5 = 7</td><td>Differenz</td></tr><tr><td>Multiplikation</td><td>12 · 5 = 60</td><td>Produkt</td></tr><tr><td>Division</td><td>12 : 4 = 3</td><td>Quotient</td></tr></table>',
+  '!<h3>⚠️ Rechenregeln – das Wichtigste!</h3><p><b class="k">1.</b> Klammer zuerst</p><p><b class="k">2.</b> Punkt vor Strich: · und : vor + und −</p><p><b class="k">3.</b> Sonst von links nach rechts</p><div class="form">2 + 3 · 4 = 2 + 12 = <span class="yes">14</span> &nbsp; <span class="no">20</span></div><div class="form">(2 + 3) · 4 = 5 · 4 = <span class="yes">20</span></div>',
+  '<h3>🔢 Rechnen mit Kommazahlen</h3><p><b class="k">+ und −:</b> Komma unter Komma schreiben, leere Stellen mit 0 füllen.</p><div class="form">12,5 + 3,75 → 12,50 + 3,75 = 16,25</div><p><b class="k">Mal:</b> Rechne ohne Komma. Dann zählst du die Stellen nach dem Komma bei <b>beiden</b> Zahlen zusammen.</p><div class="form">0,4 · 0,3 → 4 · 3 = 12 → 2 Stellen → 0,12</div><p><b class="k">Durch eine Kommazahl:</b> Beide Zahlen mal 10 (oder 100), bis hinten eine ganze Zahl steht.</p><div class="form">4,8 : 0,4 = 48 : 4 = 12</div>',
+  '<h3>➡️ Mal und durch 10, 100, 1000</h3><p>Das Komma wandert so viele Stellen, wie die Zahl Nullen hat.</p><div class="form">3,45 · 100 = 345 &nbsp;(2 Stellen nach rechts)</div><div class="form">72 : 1000 = 0,072 &nbsp;(3 Stellen nach links)</div><p>Genau das brauchst du gleich beim Umwandeln von Einheiten! 📏</p>'];}},
+ {id:"le",ico:"📏",t:"Längen umwandeln",sub:"km · m · dm · cm · mm – mit Strahl",gens:[gConv("L"),gConv("L"),gConv("L"),gMixed("L"),gCmp("L")],learn:function(){return [
+  '<h3>📏 Der Einheiten-Strahl für Längen</h3><p>Links die <b>großen</b> Einheiten, rechts die <b>kleinen</b>. Von einer Einheit zur nächsten ist es immer <b class="k">· 10</b> – also <b>1 Stelle</b>.</p>'+strahl("L")+'<p>Nach <b>rechts</b> (kleinere Einheit) → <b>mal</b> → die Zahl wird größer.<br>Nach <b>links</b> (größere Einheit) → <b>durch</b> → die Zahl wird kleiner.</p>',
+  '!<h3>⚠️ km und m</h3><p>Zwischen km und m liegen noch <b>hm</b> und <b>dam</b> (die kleinen Kreise – im Alltag braucht man sie kaum). Darum sind es 3 Schritte:</p><div class="form">1 km = 1000 m</div>',
+  '<h3>📐 So groß sind die Einheiten</h3>'+ruler()+'<table class="list"><tr><td>1 km</td><td>= 1000 m</td></tr><tr><td>1 m</td><td>= 10 dm = 100 cm = 1000 mm</td></tr><tr><td>1 dm</td><td>= 10 cm = 100 mm</td></tr><tr><td>1 cm</td><td>= 10 mm</td></tr></table>',
+  '<h3>🧮 Beispiel: 3,45 m in cm</h3><p>Von m nach cm sind es 2 Schritte nach rechts → <b>· 100</b> → Komma 2 Stellen nach rechts.</p>'+strahl("L","m","cm",true)+tafel("L","3,45","m","cm")+'<div class="form">3,45 m = <b>345 cm</b></div>',
+  playground("L")];}},
+ {id:"fl",ico:"🟩",t:"Flächen umwandeln",sub:"km² · ha · a · m² · dm² · cm² · mm²",gens:[gConv("A"),gConv("A"),gConv("A"),gMixed("A"),gCmp("A")],learn:function(){return [
+  '<h3>🟩 Der Einheiten-Strahl für Flächen</h3><p>Bei Flächen ist jeder Schritt <b class="k">· 100</b> – also immer <b>2 Stellen</b>!</p>'+strahl("A")+'<p>Nach <b>rechts</b> → mal 100 pro Schritt · nach <b>links</b> → durch 100 pro Schritt.</p>',
+  '!<h3>⚠️ Warum 100 und nicht 10?</h3><p>1 dm = 10 cm. Ein Quadrat mit 1 dm Seitenlänge hat aber 10 · 10 = <b>100</b> Kästchen mit je 1 cm².</p>'+grid10(),
+  '<h3>🏡 Ar und Hektar</h3><table class="list"><tr><td>1 a (Ar)</td><td>Quadrat 10 m × 10 m = 100 m²</td></tr><tr><td>1 ha (Hektar)</td><td>Quadrat 100 m × 100 m = 10 000 m² – etwas größer als ein Fußballfeld</td></tr><tr><td>1 km²</td><td>1000 m × 1000 m = 100 ha</td></tr></table>',
+  '<h3>📋 Alle Schritte</h3><table class="list"><tr><td>1 km²</td><td>= 100 ha</td></tr><tr><td>1 ha</td><td>= 100 a</td></tr><tr><td>1 a</td><td>= 100 m²</td></tr><tr><td>1 m²</td><td>= 100 dm²</td></tr><tr><td>1 dm²</td><td>= 100 cm²</td></tr><tr><td>1 cm²</td><td>= 100 mm²</td></tr></table>',
+  '<h3>🧮 Beispiel: 2,5 m² in dm²</h3><p>1 Schritt nach rechts → <b>· 100</b> → Komma 2 Stellen nach rechts. In der Tafel hat jede Einheit <b>2 Kästchen</b>.</p>'+strahl("A","m²","dm²",true)+tafel("A","2,5","m²","dm²")+'<div class="form">2,5 m² = <b>250 dm²</b></div>',
+  playground("A")];}},
+ {id:"qr",ico:"⬛",t:"Quadrat & Rechteck",sub:"Umfang und Fläche berechnen",gens:[gRect],learn:function(){return [
+  '<h3>▭ Rechteck</h3>'+rectSVG(8,5,"a (Länge)","b (Breite)")+'<div class="form"><b>Umfang:</b> u = 2 · a + 2 · b = 2 · (a + b)</div><div class="form"><b>Fläche:</b> A = a · b</div>',
+  '<h3>◻ Quadrat</h3>'+rectSVG(1,1,"a","a")+'<div class="form"><b>Umfang:</b> u = 4 · a</div><div class="form"><b>Fläche:</b> A = a · a</div>',
+  '!<h3>⚠️ Umfang oder Fläche?</h3><p><b>Umfang</b> = einmal rundherum (Zaun, Sesselleiste, Bilderrahmen) → Längen-Einheit: <b>cm, m</b></p><p><b>Fläche</b> = was drinnen ist (Teppich, Fliesen, Rasen) → Flächen-Einheit: <b>cm², m²</b></p><p>Vor dem Rechnen: <b>alle Seiten in die gleiche Einheit</b> umwandeln!</p>',
+  '<h3>🔁 Rückwärts rechnen</h3><table class="list"><tr><td>Rechteck, A bekannt</td><td>b = A : a</td></tr><tr><td>Rechteck, u bekannt</td><td>b = u : 2 − a</td></tr><tr><td>Quadrat, u bekannt</td><td>a = u : 4</td></tr><tr><td>Quadrat, A bekannt</td><td>Welche Zahl mal sich selbst ergibt A?</td></tr></table>',
+  '<h3>✍️ Im Heft immer so</h3><p>1. Skizze zeichnen und beschriften<br>2. Formel hinschreiben<br>3. Zahlen einsetzen und rechnen<br>4. Einheit nicht vergessen<br>5. Antwortsatz</p>'];}},
+ {id:"vh",ico:"⚖️",t:"Verhältnisse",sub:"direkt & indirekt · Schlussrechnung",gens:[gVhErk,gVhDir,gVhDir,gVhInd,gVhInd],learn:function(){return [
+  '<h3>📈 Direkt: je mehr, desto mehr</h3><p>Doppelt so viel → <b>doppelt</b> so viel.</p><p>3 kg Äpfel kosten € 4,50. Wie viel kosten 5 kg?</p>'+sl([["","3 kg","€ 4,50",""],[": 3","1 kg","€ 1,50",": 3"],["· 5","5 kg","<b>€ 7,50</b>","· 5"]])+'<p class="small muted">Direkt: erst durch, dann mal – links und rechts das Gleiche.</p>',
+  '<h3>📉 Indirekt: je mehr, desto weniger</h3><p>Doppelt so viel → nur <b>halb</b> so viel.</p><p>4 Arbeiter brauchen 6 Tage. Wie lange brauchen 3 Arbeiter?</p>'+sl([["","4 Arbeiter","6 Tage",""],[": 4","1 Arbeiter","24 Tage","· 4"],["· 3","3 Arbeiter","<b>8 Tage</b>",": 3"]])+'<p class="small muted">1 Arbeiter allein braucht <b>länger</b> → rechts mal. Indirekt ist rechts immer das Gegenteil von links.</p>',
+  '!<h3>⚠️ Der Trick: erst überlegen!</h3><p>Frag dich vor dem Rechnen: <b>Wenn ich doppelt so viel habe – wird das andere doppelt so viel oder halb so viel?</b></p><div class="form">doppelt → <b>direkt</b> &nbsp;·&nbsp; halb → <b>indirekt</b></div>',
+  '<h3>✍️ Schlussrechnung in 3 Zeilen</h3><p>1. Angabe hinschreiben<br>2. Auf <b>1</b> schließen<br>3. Auf die gesuchte Menge schließen<br>4. Antwortsatz</p>'];}}
+];
+
+/* ----- Heft-Aufgaben (fix, mit Lösungsweg) ----- */
+var HEFT={
+ gr:[
+  ["Berechne – achte auf die Rechenregeln:<br>a) 48 + 12 · 5<br>b) (48 + 12) · 5<br>c) 120 − 60 : 4 + 3 · 7<br>d) 3,5 · 4 + 18 : 0,6","a) 12 · 5 = 60 → 48 + 60 = <b>108</b><br>b) 48 + 12 = 60 → 60 · 5 = <b>300</b><br>c) 60 : 4 = 15 und 3 · 7 = 21 → 120 − 15 + 21 = <b>126</b><br>d) 3,5 · 4 = 14 und 18 : 0,6 = 180 : 6 = 30 → 14 + 30 = <b>44</b>"],
+  ["Rechne schriftlich:<br>a) 2375 + 849 + 1206<br>b) 5002 − 1768<br>c) 346 · 27<br>d) 8136 : 24","a) <b>4430</b><br>b) <b>3234</b><br>c) 346 · 20 = 6920, 346 · 7 = 2422 → <b>9342</b><br>d) <b>339</b> &nbsp;(Probe: 339 · 24 = 8136 ✓)"],
+  ["Kommazahlen:<br>a) 12,75 + 8,6<br>b) 20 − 7,45<br>c) 4,25 · 1,2<br>d) 9,6 : 0,8","a) 12,75 + 8,60 = <b>21,35</b><br>b) 20,00 − 7,45 = <b>12,55</b><br>c) 425 · 12 = 5100 → 3 Stellen → 5,100 = <b>5,1</b><br>d) 96 : 8 = <b>12</b>"],
+  ["Eine Klasse mit 24 Jugendlichen fährt zu einer Firma. Der Bus kostet € 312, der Eintritt € 6,50 pro Person. Wie viel muss jede Person zahlen?","Bus: 312 : 24 = € 13<br>13 + 6,50 = <b>€ 19,50</b><br>Antwort: Jede Person zahlt € 19,50."],
+  ["Leander verdient beim Ferienjob € 9,80 pro Stunde. Er arbeitet 5 Tage je 6 Stunden. Dann kauft er Kopfhörer um € 89,90. Wie viel Geld bleibt ihm?","5 · 6 = 30 Stunden<br>30 · 9,80 = € 294<br>294 − 89,90 = <b>€ 204,10</b><br>Antwort: Ihm bleiben € 204,10."]],
+ le:[
+  ["Verwandle in cm:<br>a) 4 m<br>b) 3,5 dm<br>c) 85 mm<br>d) 2 m 7 cm","a) <b>400 cm</b> (· 100)<br>b) <b>35 cm</b> (· 10)<br>c) <b>8,5 cm</b> (: 10)<br>d) 200 cm + 7 cm = <b>207 cm</b> (nicht 27!)"],
+  ["Verwandle in m:<br>a) 3,2 km<br>b) 450 cm<br>c) 75 dm<br>d) 0,8 km","a) <b>3200 m</b> (· 1000)<br>b) <b>4,5 m</b> (: 100)<br>c) <b>7,5 m</b> (: 10)<br>d) <b>800 m</b> (· 1000)"],
+  ["Ordne der Größe nach, die kürzeste zuerst:<br>1,3 m · 125 cm · 1 m 4 dm · 1280 mm","Alles in cm: 130 cm · 125 cm · 140 cm · 128 cm<br><b>125 cm &lt; 1280 mm &lt; 1,3 m &lt; 1 m 4 dm</b>"],
+  ["Ein Wanderweg ist 4,6 km lang. Leander ist schon 2 km 750 m gegangen. Wie weit ist es noch?","4,6 km = 4600 m · 2 km 750 m = 2750 m<br>4600 − 2750 = <b>1850 m = 1,85 km</b>"],
+  ["Für ein Regal braucht man 6 Bretter zu je 85 cm. Reicht ein Brett mit 5 m Länge?","6 · 85 = 510 cm = 5,1 m<br><b>Nein</b>, es fehlen 10 cm."],
+  ["Ein Blatt Papier ist 0,1 mm dick. Wie hoch ist ein Stapel mit 500 Blatt? Gib das Ergebnis in cm an.","500 · 0,1 = 50 mm<br>50 mm = <b>5 cm</b>"]],
+ fl:[
+  ["Verwandle in dm²:<br>a) 3 m²<br>b) 450 cm²<br>c) 2,5 m²<br>d) 1 m² 8 dm²","a) <b>300 dm²</b> (· 100)<br>b) <b>4,5 dm²</b> (: 100)<br>c) <b>250 dm²</b><br>d) 100 + 8 = <b>108 dm²</b> (nicht 18!)"],
+  ["Verwandle in m²:<br>a) 7 a<br>b) 1,2 ha<br>c) 350 dm²<br>d) 0,04 km²","a) <b>700 m²</b><br>b) 1 ha = 10 000 m² → <b>12 000 m²</b><br>c) <b>3,5 m²</b><br>d) 1 km² = 1 000 000 m² → <b>40 000 m²</b>"],
+  ["Wie viele cm² hat 1 m²? Erkläre mit dem Strahl.","m² → dm² → cm² = 2 Schritte, jeder · 100<br>1 m² = 100 dm² = <b>10 000 cm²</b>"],
+  ["Ein Grundstück hat 8,5 a, der Garten daneben 650 m². Wie groß ist alles zusammen in a?","8,5 a = 850 m²<br>850 + 650 = 1500 m² = <b>15 a</b>"],
+  ["Setze &lt;, &gt; oder = ein:<br>a) 5 dm² ☐ 500 cm²<br>b) 2 m² ☐ 2000 dm²<br>c) 3 ha ☐ 300 a<br>d) 0,5 m² ☐ 5 dm²","a) <b>=</b> (5 dm² = 500 cm²)<br>b) <b>&lt;</b> (2 m² = 200 dm²)<br>c) <b>=</b><br>d) <b>&gt;</b> (0,5 m² = 50 dm²)"]],
+ qr:[
+  ["Ein Rechteck hat a = 12 cm und b = 7 cm. Berechne Umfang und Fläche.","u = 2 · (12 + 7) = <b>38 cm</b><br>A = 12 · 7 = <b>84 cm²</b>"],
+  ["Ein Quadrat hat a = 9,5 cm. Berechne Umfang und Fläche.","u = 4 · 9,5 = <b>38 cm</b><br>A = 9,5 · 9,5 = <b>90,25 cm²</b>"],
+  ["Ein Zimmer ist 4,5 m lang und 3,2 m breit.<br>a) Laminat kostet € 24 pro m². Wie viel kostet der Boden?<br>b) Rundherum kommt eine Sesselleiste, nur bei der Tür (1 m) nicht. Wie viele Meter braucht man?","a) A = 4,5 · 3,2 = 14,4 m² → 14,4 · 24 = <b>€ 345,60</b><br>b) u = 2 · (4,5 + 3,2) = 15,4 m → 15,4 − 1 = <b>14,4 m</b>"],
+  ["Ein Rechteck hat die Fläche 96 cm² und a = 12 cm. Wie lang ist b? Wie groß ist der Umfang?","b = 96 : 12 = <b>8 cm</b><br>u = 2 · (12 + 8) = <b>40 cm</b>"],
+  ["Ein quadratisches Beet hat einen Umfang von 24 m. Wie lang ist eine Seite, wie groß ist die Fläche?","a = 24 : 4 = <b>6 m</b><br>A = 6 · 6 = <b>36 m²</b>"],
+  ["Ein Rechteck ist 2 m lang und 45 cm breit. Berechne die Fläche in dm².","Zuerst gleiche Einheit: 2 m = 20 dm, 45 cm = 4,5 dm<br>A = 20 · 4,5 = <b>90 dm²</b>"]],
+ vh:[
+  ["5 kg Kartoffeln kosten € 6,50. Wie viel kosten 8 kg?","Direkt.<br>5 kg → € 6,50<br>1 kg → € 1,30 (: 5)<br>8 kg → <b>€ 10,40</b> (· 8)"],
+  ["3 Maler brauchen 8 Tage. Wie lange brauchen 4 Maler?","Indirekt.<br>3 Maler → 8 Tage<br>1 Maler → 24 Tage (· 3)<br>4 Maler → <b>6 Tage</b> (: 4)"],
+  ["Ein Auto braucht 6,4 Liter Benzin für 100 km. Wie viel braucht es für 350 km?","Direkt.<br>100 km → 6,4 l<br>1 km → 0,064 l (: 100)<br>350 km → <b>22,4 l</b> (· 350)"],
+  ["Das Futter reicht für 12 Hasen 15 Tage. Wie lange reicht es für 9 Hasen?","Indirekt.<br>12 Hasen → 15 Tage<br>1 Hase → 180 Tage (· 12)<br>9 Hasen → <b>20 Tage</b> (: 9)"],
+  ["Mit 80 km/h dauert eine Fahrt 3 Stunden. Wie lange dauert sie mit 120 km/h?","Indirekt.<br>80 km/h → 3 h<br>1 km/h → 240 h (· 80)<br>120 km/h → <b>2 h</b> (: 120)"],
+  ["Direkt oder indirekt?<br>a) Anzahl der Hefte → Preis<br>b) Anzahl der Personen → Stück Pizza pro Person<br>c) Arbeitsstunden → Lohn<br>d) Anzahl der Pumpen → Zeit zum Leerpumpen","a) <b>direkt</b><br>b) <b>indirekt</b><br>c) <b>direkt</b><br>d) <b>indirekt</b>"]]
+};
+
+/* ----- Umrechner zum Ausprobieren ----- */
+function playground(kind){var L=kind==="A"?UA:LMAIN;
+  var inp=h("input",{"class":"answer",type:"text",inputmode:"decimal",value:kind==="A"?"2,5":"3,45","aria-label":"Zahl"});
+  function mk(def,lab){var s=h("select",{"class":"usel","aria-label":lab});L.forEach(function(u){var o=h("option",{value:u,text:u});if(u===def)o.selected=true;s.appendChild(o);});return s;}
+  var from=mk(kind==="A"?"m²":"m","von Einheit"),to=mk(kind==="A"?"dm²":"cm","in Einheit"),out=h("div");
+  function upd(){var v=parseN(inp.value);if(isNaN(v)||v<0){out.innerHTML='<p class="muted">Gib eine Zahl ein, z. B. 3,45</p>';return;}
+    var s=nstr(v),k=udiff(kind,from.value,to.value),r=shift(s,k),html='<div class="calc" style="text-align:center;font-size:26px">'+D(s)+" "+from.value+" = <b>"+D(r)+" "+to.value+"</b></div>";
+    html+=strahl(kind,from.value,to.value,true);
+    if(k)html+='<p style="text-align:center;margin:4px 0">'+(k>0?"Nach rechts → <b>mal ":"Nach links → <b>durch ")+D(pow10(Math.abs(k)))+"</b> → Komma "+Math.abs(k)+(Math.abs(k)===1?" Stelle":" Stellen")+" nach "+(k>0?"rechts":"links")+"</p>";
+    html+=tafel(kind,s,from.value,to.value);out.innerHTML=html;}
+  inp.addEventListener("input",upd);from.addEventListener("change",upd);to.addEventListener("change",upd);upd();
+  return h("div",{"class":"card lesson"},[h("h3",{text:"🧪 Umrechner zum Ausprobieren"}),h("div",{"class":"small muted",text:"Zahl eingeben, Einheiten wählen – Strahl und Stellenwert-Tafel zeigen dir, was passiert."}),
+    h("div",{"class":"pgrow"},[inp,from,h("span",{"class":"unit",text:"→"}),to]),out]);}
+
+/* ----- Seiten ----- */
+function maGot(id){return Math.min(S.ma[id]||0,MA_GOAL);}
+function maHome(){
+  var got=0,all=MA.length*MA_GOAL;MA.forEach(function(st){got+=maGot(st.id);});
+  app.appendChild(h("div",{"class":"card"},[h("div",{"class":"count",text:"🧮 Mathe-Schularbeit · Polytechnische Schule"}),
+    h("div",{"class":"row",style:"justify-content:space-between;margin-top:8px"},[h("b",{text:"Dein Trainings-Fortschritt"}),h("span",{"class":"tnum",text:got+" / "+all+" ✓"})]),
+    h("div",{"class":"meter"},[h("i",{style:"width:"+Math.round(got/all*100)+"%"})]),
+    S.maBest!=null?h("div",{"class":"small muted",style:"margin-top:6px",text:"Bester Mathe-Test: "+S.maBest+" von 20"}):null]));
+  app.appendChild(h("div",{"class":"small muted",style:"text-align:center",text:"Tipp: Erst die Erklärung lesen, dann online üben. Pro Thema zählen bis zu 20 richtige Aufgaben."}));
+  var st=h("div",{"class":"stations"});
+  function station(ico,title,sub,stars,fn){return h("button",{"class":"station",onclick:fn},[h("span",{"class":"ico",text:ico}),h("span",null,[h("b",{text:title}),h("span",{"class":"s",text:sub})]),h("span",{"class":"stars tnum",text:stars})]);}
+  MA.forEach(function(m,i){st.appendChild(station(m.ico,(i+1)+" · "+m.t,m.sub,maGot(m.id)+"/"+MA_GOAL+" ✓",function(){maLesson(m);}));});
+  st.appendChild(station("📓","6 · Heft-Aufgaben","Zum Rechnen im Heft – mit Lösungsweg","",function(){maHeft("all");}));
+  st.appendChild(station("🏆","Mathe-Test","20 Fragen gemischt – wie bei der Schularbeit",S.maBest!=null?S.maBest+"/20":"",function(){maPlay("test");}));
+  app.appendChild(st);}
+function maLesson(m){app.textContent="";window.scrollTo(0,0);app.appendChild(backBar(m.t));
+  var go=function(){maPlay(m.id);};
+  app.appendChild(h("button",{"class":"btn-main",text:"▶ Gleich online üben ("+maGot(m.id)+"/"+MA_GOAL+" ✓)",onclick:go}));
+  m.learn().forEach(function(x){if(typeof x==="string"){var w=x.charAt(0)==="!";app.appendChild(h("div",{"class":"card lesson"+(w?" warn":""),html:w?x.slice(1):x}));}else app.appendChild(x);});
+  app.appendChild(h("button",{"class":"btn-main",text:"▶ Jetzt online üben",onclick:go}));
+  app.appendChild(h("button",{text:"📓 Heft-Aufgaben zu diesem Thema",onclick:function(){maHeft(m.id);}}));}
+var HSEL="all";
+function heftCard(nr,ang,sol){var s=h("div",{"class":"sol",html:sol,hidden:"hidden"});
+  var b=h("button",{text:"🔎 Lösung zeigen",onclick:function(){var hid=s.hasAttribute("hidden");if(hid)s.removeAttribute("hidden");else s.setAttribute("hidden","");b.textContent=hid?"🙈 Lösung verstecken":"🔎 Lösung zeigen";}});
+  return h("div",{"class":"card heft"},[h("div",{"class":"nr",text:nr}),h("div",{"class":"ang",html:ang}),b,s]);}
+function maHeft(sel){if(sel)HSEL=sel;app.textContent="";window.scrollTo(0,0);app.appendChild(backBar("Heft-Aufgaben"));
+  app.appendChild(h("div",{"class":"card lesson",html:"<h3>📓 So arbeitest du</h3><p>Schreib die Angabe ins Heft, rechne mit Rechenweg und schreib einen Antwortsatz. <b>Erst dann</b> auf „Lösung zeigen“ tippen und vergleichen.</p>"}));
+  var cats=h("div",{"class":"cats"});
+  [["all","Alle"]].concat(MA.map(function(m){return [m.id,m.ico+" "+m.t];})).forEach(function(c){cats.appendChild(h("button",{"class":HSEL===c[0]?"on":"",text:c[1],onclick:function(){maHeft(c[0]);}}));});
+  app.appendChild(cats);
+  var n=0,pool=[];
+  MA.forEach(function(m){if(HSEL!=="all"&&HSEL!==m.id)return;pool.push(m);
+    app.appendChild(h("h2",{"class":"mh2",text:m.ico+" "+m.t}));
+    HEFT[m.id].forEach(function(t){n++;app.appendChild(heftCard("Aufgabe "+n,t[0],t[1]));});});
+  var zbox=h("div",{style:"display:flex;flex-direction:column;gap:16px"});
+  function roll(){zbox.textContent="";var pl=shuffle(pool);
+    for(var k=0;k<5;k++){var m=pl[k%pl.length],q,tr=0;do{q=one(m.gens)();tr++;}while(q.o&&tr<30);
+      zbox.appendChild(heftCard("Zufall "+(k+1)+" · "+m.t,"<b>"+q.t+":</b><br>"+q.s+(q.vis?'<div class="vis">'+q.vis+"</div>":""),
+        '<div style="font-size:20px">Ergebnis: <b>'+(q.pre?q.pre+" ":"")+D(q.a)+(q.u?" "+q.u:"")+"</b></div>"+(q.y||"")+(q.fbv?'<div class="vis">'+q.fbv+"</div>":"")));}}
+  app.appendChild(h("h2",{"class":"mh2",text:"🎲 Zufalls-Aufgaben fürs Heft"}));
+  app.appendChild(h("div",{"class":"small muted",text:"Jedes Mal neue Zahlen – so viele, wie du willst."}));
+  app.appendChild(zbox);roll();
+  app.appendChild(h("button",{"class":"btn-main",text:"🎲 Neue Zufalls-Aufgaben",onclick:function(){roll();zbox.scrollIntoView({behavior:"smooth",block:"start"});}}));}
+function maRound(mode){var qs=[],k,q;
+  if(mode==="test"){MA.forEach(function(m){for(k=0;k<4;k++){q=one(m.gens)();q.st=m.id;qs.push(q);}});return shuffle(qs);}
+  var m=MA.filter(function(x){return x.id===mode;})[0],gs=shuffle(m.gens);
+  for(k=0;k<10;k++){q=gs[k%gs.length]();q.st=m.id;qs.push(q);}return shuffle(qs);}
+function maPlay(mode){
+  var qs=maRound(mode),i=0,right=0,total=qs.length,isTest=mode==="test",wrongs=[],ttl=isTest?"Mathe-Test":MA.filter(function(x){return x.id===mode;})[0].t;
+  function back(){if(isTest)home();else maLesson(MA.filter(function(x){return x.id===mode;})[0]);}
+  function bar(r){return h("div",{"class":"row",style:"justify-content:space-between"},[h("button",{"class":"link",style:"font-size:16px",text:"← Zurück",onclick:back}),h("b",{text:ttl}),r||h("span")]);}
+  function show(){
+    var q=qs[i];window.scrollTo(0,0);app.textContent="";
+    app.appendChild(bar(h("span",{"class":"small muted tnum",text:(i+1)+"/"+qs.length})));
+    app.appendChild(h("div",{"class":"qbar"},[h("i",{style:"width:"+Math.round(i/qs.length*100)+"%"})]));
+    var c=h("div",{"class":"card dq"},[h("div",{"class":"tip",text:q.t})]);
+    if(q.s)c.appendChild(h("div",{"class":"dshow",html:q.s}));
+    if(q.vis)c.appendChild(h("div",{"class":"vis",html:q.vis}));
+    app.appendChild(c);
+    var area=h("div",{style:"display:flex;flex-direction:column;gap:10px"});app.appendChild(area);
+    var fb=h("div");app.appendChild(fb);var locked=false;
+    if(q.o){var mx=Math.max.apply(null,q.o.map(function(x){return x.length;}));
+      var box=h("div",{"class":"opts"+(mx>16?" one":q.o.length===3?" three txt":"")});
+      q.o.forEach(function(o){var b=h("button",{text:o,onclick:function(){if(locked)return;var ok=o===q.a;b.classList.add(ok?"ok":"bad");if(!ok)[].forEach.call(box.children,function(x){if(x.textContent===q.a)x.classList.add("ok");});answer(ok,o);}});box.appendChild(b);});
+      area.appendChild(box);}
+    else{var inp=h("input",{"class":"answer",type:"text",inputmode:"decimal",autocomplete:"off",autocorrect:"off",spellcheck:"false",placeholder:"Ergebnis","aria-label":"Ergebnis"});
+      var go=h("button",{"class":"btn-main",text:"Prüfen",onclick:function(){if(locked)return;var v=inp.value.trim();if(!v){inp.focus();return;}
+        var ok=eqN(parseN(v),parseN(q.a));inp.classList.add(ok?"ok":"bad");answer(ok,v);}});
+      inp.addEventListener("keydown",function(e){if(e.key==="Enter")go.click();});
+      area.appendChild(h("div",{"class":"inrow"},[q.pre?h("span",{"class":"unit",text:q.pre}):null,inp,q.u?h("span",{"class":"unit",text:q.u}):null]));area.appendChild(go);
+      setTimeout(function(){inp.focus({preventScroll:true});},50);}
+    function answer(ok,given){
+      locked=true;if(ok){right++;S.ma[q.st]=(S.ma[q.st]||0)+1;save();}else wrongs.push(q);
+      var sol=q.o?"<b>"+q.a+"</b>":"<b>"+(q.pre?q.pre+" ":"")+D(q.a)+(q.u?" "+q.u:"")+"</b>";
+      var how=h("div",null,[q.y?h("div",{"class":"expl",html:"💡 <b>So geht's:</b>"+q.y}):null,q.fbv?h("div",{"class":"vis",html:q.fbv}):null]);
+      var box=h("div",{"class":"fb "+(ok?"ok":"bad")},[h("b",{text:ok?"✓ "+one(PRAISE):"Fast! Richtig ist:"}),h("div",{html:sol,style:"margin:4px 0;font-size:20px"}),
+        (!ok&&!q.o)?h("div",{"class":"small",text:"Du hast geschrieben: „"+given+"“"}):null]);
+      if(ok){how.hidden=true;var tg=h("button",{"class":"link",text:"Rechenweg ansehen",onclick:function(){how.hidden=false;tg.remove();}});box.appendChild(tg);}
+      box.appendChild(how);fb.appendChild(box);
+      if(!ok&&!isTest){var nq=q.g();nq.st=q.st;qs.push(nq);}
+      var nx=h("button",{"class":"btn-main",style:"margin-top:10px",text:i+1<qs.length?"Weiter →":"Fertig",onclick:function(){i++;i<qs.length?show():end();}});
+      fb.appendChild(nx);setTimeout(function(){fb.scrollIntoView({behavior:"smooth",block:"nearest"});},30);}
+  }
+  function end(){
+    window.scrollTo(0,0);app.textContent="";app.appendChild(bar());
+    var r=h("div",{"class":"card result"});
+    if(isTest){if(S.maBest==null||right>S.maBest)S.maBest=right;save();var lv=right>=17?"g":right>=12?"y":"r";
+      r.appendChild(h("div",{"class":"big tnum",text:right+" / "+total}));
+      r.appendChild(h("div",{"class":"ampel"},[h("i",{"class":"r"+(lv==="r"?" on":"")}),h("i",{"class":"y"+(lv==="y"?" on":"")}),h("i",{"class":"g"+(lv==="g"?" on":"")})]));
+      r.appendChild(h("div",{text:lv==="g"?"Super – du bist bereit für die Schularbeit! 🎉":lv==="y"?"Schon richtig gut! Schau dir die Fehler unten nochmal an.":"Lies die Erklärungen nochmal und übe die Stationen 1–5."}));
+      if(right===total)r.appendChild(h("span",{"class":"stamp",text:"Mathe-Profi"}));
+      if(wrongs.length){var t=h("table",{"class":"list"});wrongs.forEach(function(q){t.appendChild(h("tr",null,[h("td",{text:(q.s||"").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">")}),h("td",{text:(q.pre?q.pre+" ":"")+(q.o?q.a:D(q.a))+(q.u?" "+q.u:"")})]));});
+        r.appendChild(h("div",{style:"width:100%;text-align:left"},[h("b",{text:"Das schauen wir uns nochmal an:"}),t]));}
+    }else{r.appendChild(h("div",{"class":"big",text:"⭐"}));r.appendChild(h("h2",{text:"Runde geschafft!"}));
+      r.appendChild(h("div",{"class":"tnum",text:(total-wrongs.length)+" von "+total+" gleich beim ersten Mal richtig"}));}
+    app.appendChild(r);
+    app.appendChild(h("button",{"class":"btn-main",text:isTest?"Nochmal testen":"Noch eine Runde",onclick:function(){maPlay(mode);}}));
+    app.appendChild(h("button",{text:"Zur Übersicht",onclick:home}));}
   show();
 }
 
